@@ -21,56 +21,132 @@
 # because that is the series the reports themselves cite; correct any that are
 # white or working papers.
 # ==============================================================================
+#
+# Entries with files on this site are kept up to date by arpc-publisher (180_compile_library.R).
+# Edit those in its library/<year>/<slug>/entry.yml, not here.
+
+- title: "Small Refinery Exemptions under the Renewable Fuel Standard: Historical Trends and the 2026 Decisions"
+  authors: "Ghorbani, K., and M. Gammans"
+  year: 2026
+  type: "ARPC White Paper"
+  pdf: "/publications/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10.pdf"
+
+- title: "Realized OBBBA Crop Insurance Subsidy Increases for North Dakota"
+  authors: "Turner, D."
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-20/arpc-brief-2026-20.pdf"
+
+- title: "North Dakota ARC and PLC Payments for Crop Year 2025"
+  authors: "Turner, D."
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-19/arpc-brief-2026-19.pdf"
 
 - title: "Trends and Outlook for Supplemental Crop Insurance in the United States, 2025"
   authors: "Tsiboe, F., H. Monaco, H. Zhao, J. Ifft, R. Chakravorty, D. Turner, and S. Arita"
   year: 2026
   type: "ARPC Report"
-  interactive: "arpc-report-2026-07"
-  pdf: "/publications/arpc-report-2026-07/arpc-report-2026-07.pdf"
+  interactive: "2026/arpc-report-2026-07"
+  pdf: "/publications/2026/arpc-report-2026-07/arpc-report-2026-07.pdf"
   doi: "10.22004/ag.econ.412822"
 
-- title: "The Anatomy of Crop Insurance Policies and What U.S. Producers Chose, 2025"
+- title: "Fifty Years of Growth and the Road Ahead for Crop Insurance Penetration in the United States"
+  authors: "Tsiboe, F."
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-16/arpc-brief-2026-16.pdf"
+
+- title: "The Anatomy of Crop Insurance Policies and What U.S. Produces Chose, 2025"
+  authors: "Tsiboe, F."
   year: 2026
   type: "ARPC Report"
   site: "https://www.arpc-ndsu.com/publication/the-anatomy-of-crop-insurance-policies-and-what-u.s.producers-chose-2025"
-  authors: "Tsiboe, F."
-  interactive: "arpc-report-2026-06"
-  pdf: "/publications/arpc-report-2026-06/arpc-report-2026-06.pdf"
+  interactive: "2026/arpc-report-2026-06"
+  pdf: "/publications/2026/arpc-report-2026-06/arpc-report-2026-06.pdf"
   doi: "10.22004/ag.econ.404916"
 
 - title: "Crop Insurance Penetration in the United States, 2025"
+  authors: "Tsiboe, F., H. Zhao, D. Turner, R. Chakravorty, W. Davis, and S. Steinbach"
   year: 2026
   type: "ARPC Report"
   site: "https://www.arpc-ndsu.com/publication/crop-insurance-penetration-in-the-united-states-2025"
-  authors: "Tsiboe, F., H. Zhao, D. Turner, R. Chakravorty, W. Davis, and S. Steinbach"
-  interactive: "arpc-report-2026-04"
-  pdf: "/publications/arpc-report-2026-04/arpc-report-2026-04.pdf"
+  interactive: "2026/arpc-report-2026-04"
+  pdf: "/publications/2026/arpc-report-2026-04/arpc-report-2026-04.pdf"
   doi: "10.22004/ag.econ.404304"
 
-- title: "Size and Growth of the United States Crop Insurance Portfolio, 2025"
-  year: 2026
-  type: "ARPC Report"
-  site: "https://www.arpc-ndsu.com/publication/size-and-growth-of-the-united-states-crop-insurance-portfolio-2025"
-  authors: "Tsiboe, F., R. Chakravorty, H. Zhao, D. Turner, and S. Steinbach"
-  interactive: "arpc-report-2026-01"
-  pdf: "/publications/arpc-report-2026-01/arpc-report-2026-01.pdf"
-  doi: "10.22004/ag.econ.401338"
-
-- title: "A Technical Manual for Stochastic Simulation of Crop Yield, Price, and Policy Outcomes"
-  year: 2026
-  type: "ARPC Report"
-  site: "https://www.arpc-ndsu.com/publication/a-technical-manual-for-stochastic-simulation-of-crop-yield-price-and-policy-outcomes"
-
 - title: "U.S. Dairy Safety Net Programs: History, Program Design, and Recent Performance"
+  authors: "Zhang, Y., S. Arita, and S. Steinbach"
   year: 2026
   type: "ARPC Report"
   site: "https://www.arpc-ndsu.com/publication/u.s.-dairy-safety-net-programs-history-program-design-and-recent-performance"
+  pdf: "/publications/2026/arpc-report-2026-05/arpc-report-2026-05.pdf"
 
-- title: "Crop Insurance and Nitrogen Reduction Under Elevated Fertilizer Prices"
+- title: "A Technical Manual for Stochastic Simulation of Crop Yield, Price, and Policy Outcomes"
+  authors: "Li, J., S. Arita, and S. Steinbach"
   year: 2026
   type: "ARPC Report"
+  site: "https://www.arpc-ndsu.com/publication/a-technical-manual-for-stochastic-simulation-of-crop-yield-price-and-policy-outcomes"
+  pdf: "/publications/2026/arpc-report-2026-03/arpc-report-2026-03.pdf"
+
+- title: "Agricultural Production, Productivity, and Research Investment in North Dakota"
+  authors: "Li, J., W. Nganje, and S. Steinbach"
+  year: 2026
+  type: "ARPC Report"
+  site: "https://www.arpc-ndsu.com/publication/agricultural-production-productivity-and-research-investment-in-north-dakota"
+  pdf: "/publications/2026/arpc-report-2026-02/arpc-report-2026-02.pdf"
+
+- title: "Crop Insurance and Nitrogen Reduction Under Elevated Fertilizer Prices"
+  authors: "Tsiboe, F., D. Turner, S. Arita, K. Jore, R. Chakravorty, and S. Meyer"
+  year: 2026
+  type: "ARPC White Paper"
   site: "https://www.arpc-ndsu.com/publication/crop-insurance-and-nitrogen-reduction-under-elevated-fertilizer-prices"
+  pdf: "/publications/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08.pdf"
+
+- title: "Size and Growth of the United States Crop Insurance Portfolio, 2025"
+  authors: "Tsiboe, F., R. Chakravorty, H. Zhao, D. Turner, and S. Steinbach"
+  year: 2026
+  type: "ARPC Report"
+  site: "https://www.arpc-ndsu.com/publication/size-and-growth-of-the-united-states-crop-insurance-portfolio-2025"
+  interactive: "2026/arpc-report-2026-01"
+  pdf: "/publications/2026/arpc-report-2026-01/arpc-report-2026-01.pdf"
+  doi: "10.22004/ag.econ.401338"
+
+- title: "Additional Base Acres in the Upper Midwest for Crop Year 2026"
+  authors: "Turner, D."
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-15/arpc-brief-2026-15.pdf"
+
+- title: "Proposition 12 Two Years In: Retail Prices, Wholesale Segmentation, and the Amplification Gap"
+  authors: "Lwin, W. Y., A. Keller, S. Arita, J. Cooper, and S. Steinbach"
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-14/arpc-brief-2026-14.pdf"
+
+- title: "Marginal Impacts of OBBB Provisions on ARC and PLC Payments"
+  authors: "Turner, D."
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-13/arpc-brief-2026-13.pdf"
+
+- title: "Early Signals for Supplemental Crop Insurance Adoption Under Partial OBBBA Implementation"
+  authors: "Tsiboe, F., and H. Zhao"
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-12/arpc-brief-2026-12.pdf"
+
+- title: "The Cost of a Frozen Tariff: Over-Quota Imports and the U.S. Sugar Market"
+  authors: "Arita, S., M. Wang, and S. Steinbach"
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-11/arpc-brief-2026-11.pdf"
+
+- title: "Conservation Easements on Private Land"
+  authors: "Gammans, M., and H. Zhao"
+  year: 2026
+  type: "ARPC Brief"
+  pdf: "/publications/2026/arpc-brief-2026-10/arpc-brief-2026-10.pdf"
 
 - title: "Prevented Planting After Buy-Up Elimination: Coverage Level Substitution, Producer Costs, and the Role of Enhanced Premium Subsidies Under the One Big Beautiful Bill (OBBB)"
   year: 2026
@@ -91,11 +167,6 @@
   year: 2026
   type: "ARPC Report"
   site: "https://www.arpc-ndsu.com/publication/use-of-feeder-cattle-livestock-risk-protection-insurance-in-kansas"
-
-- title: "Agricultural Production, Productivity, and Research Investment in North Dakota"
-  year: 2026
-  type: "ARPC Report"
-  site: "https://www.arpc-ndsu.com/publication/agricultural-production-productivity-and-research-investment-in-north-dakota"
 
 - title: "IEEPA Fertilizer Tariffs: Revenue, Relief, and Pass-Through"
   year: 2026
