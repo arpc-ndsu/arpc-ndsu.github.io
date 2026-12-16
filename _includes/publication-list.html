@@ -1,18 +1,27 @@
 {% comment %}
   The publication list, filtered in the browser.
 
-  EVERY ENTRY IS RENDERED INTO THE PAGE and the filters only hide rows. That is
-  the opposite of fetching results as someone types, and deliberately: a crawler
-  -- and a reader with no JavaScript -- gets all twenty-one publications and
-  every link, rather than an empty list and a search box that does nothing.
+  The list comes from _data/library.json: the ARPC library's catalog, newest first, written by
+  arpc-publisher (903_link_io_site.R) and refreshed every night by .github/workflows/sync-library.yml
+  from https://library.arpc-ndsu.workers.dev/catalog.json. Every link -- the PDF, the cover, the
+  interactive edition -- points at the library; this site keeps no copies. Edit a publication in
+  arpc-publisher (its entry.yml), not here.
+
+  EVERY ENTRY IS RENDERED INTO THE PAGE and the filters only hide rows. That is the opposite of
+  fetching results as someone types, and deliberately: a crawler -- and a reader with no
+  JavaScript -- gets every publication and every link, rather than an empty list and a search box
+  that does nothing.
 {% endcomment %}
-{% assign pubs = site.data.publications %}
+{% assign pubs = site.data.library %}
 <style>
 .pub-controls{display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:1rem 0 0.25rem;}
 .pub-controls input,.pub-controls select{font:inherit;padding:0.45rem 0.6rem;border:1px solid var(--global-border-color);border-radius:8px;background:transparent;color:var(--global-text-color);}
 .pub-controls input{flex:1 1 240px;min-width:200px;}
 .pub-count{font-size:0.8rem;color:var(--global-text-color-light);margin:0.35rem 0 0.5rem;}
-.pub-item{padding:0.6rem 0;border-bottom:1px solid var(--global-border-color);line-height:1.55;}
+.pub-item{display:flex;gap:0.9rem;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid var(--global-border-color);line-height:1.55;}
+.pub-cover{flex:0 0 64px;}
+.pub-cover img{display:block;width:64px;height:auto;border:1px solid var(--global-border-color);border-radius:3px;}
+.pub-body{flex:1 1 auto;min-width:0;}
 .pub-item .ti{font-weight:600;}
 .pub-item .me{font-size:0.82rem;color:var(--global-text-color-light);margin-top:0.1rem;}
 .pub-links{margin-top:0.3rem;}
@@ -22,17 +31,17 @@
 </style>
 
 <div class="pub-controls">
-  <input id="pub-search" type="search" placeholder="Search title or year" aria-label="Search publications">
+  <input id="pub-search" type="search" placeholder="Search title, author or year" aria-label="Search publications">
   <select id="pub-type" aria-label="Filter by type">
     <option value="">All types</option>
+    <option value="ARPC Brief">ARPC Brief</option>
     <option value="ARPC Report">ARPC Report</option>
     <option value="ARPC White Paper">ARPC White Paper</option>
     <option value="ARPC Working Paper">ARPC Working Paper</option>
-    <option value="ARPC Brief">ARPC Brief</option>
   </select>
   <select id="pub-year" aria-label="Filter by year">
     <option value="">All years</option>
-    {% assign years = pubs | map: "year" | uniq | sort | reverse %}
+    {% assign years = pubs | map: "volume" | uniq | sort | reverse %}
     {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
   </select>
 </div>
@@ -40,15 +49,19 @@
 
 <div id="pub-list">
 {% for p in pubs %}
-  <div class="pub-item" data-type="{{ p.type }}" data-year="{{ p.year }}"
-       data-hay="{{ p.title | downcase | escape }} {{ p.authors | downcase | escape }} {{ p.year }} {{ p.type | downcase }}">
-    <div class="ti">{{ p.title }}{% if p.interactive %}<span class="pub-live">Interactive</span>{% endif %}</div>
-    <div class="me">{% if p.authors %}{{ p.authors }} &middot; {% endif %}{{ p.year }}{% if p.type %} &middot; {{ p.type }}{% endif %}</div>
-    <div class="pub-links">
-      {% if p.interactive %}<a href="{{ '/publications/' | append: p.interactive | append: '/' | relative_url }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read online</a>{% endif %}
-      {% if p.pdf %}<a href="{{ p.pdf | relative_url }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF</a>{% endif %}
-      {% if p.site %}<a href="{{ p.site }}"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Publication page</a>{% endif %}
-      {% if p.doi %}<a href="https://doi.org/{{ p.doi }}"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a>{% endif %}
+  {% capture authors %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% if forloop.first %}{{ a.family }}, {{ init }}{% else %}{% if forloop.last %}, and {{ init }} {{ a.family }}{% else %}, {{ init }} {{ a.family }}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign number = p.volume | append: "-" | append: p.issue %}
+  <div class="pub-item" data-type="{{ p.series }}" data-year="{{ p.volume }}"
+       data-hay="{{ p.title | downcase | escape }} {{ authors | downcase | escape }} {{ p.volume }} {{ p.series | downcase }} {{ number }}">
+    {% if p.urls.cover %}<div class="pub-cover"><a href="{{ p.urls.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ p.urls.cover }}" alt="" loading="lazy" width="64"></a></div>{% endif %}
+    <div class="pub-body">
+      <div class="ti">{{ p.title }}{% if p.urls.html %}<span class="pub-live">Interactive</span>{% endif %}</div>
+      <div class="me">{% if authors != "" %}{{ authors }} &middot; {% endif %}{{ p.series }} {{ number }} &middot; {{ p.date | date: "%B %-d, %Y" }}</div>
+      <div class="pub-links">
+        {% if p.urls.html %}<a href="{{ p.urls.html }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read online</a>{% endif %}
+        {% if p.urls.pdf %}<a href="{{ p.urls.pdf }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF</a>{% endif %}
+        {% if p.doi %}<a href="https://doi.org/{{ p.doi }}"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a>{% endif %}
+      </div>
     </div>
   </div>
 {% endfor %}

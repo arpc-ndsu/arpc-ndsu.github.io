@@ -1,0 +1,62 @@
+# Keeps the publications page in step with the ARPC library.
+#
+# Every night, and on demand (Actions > "Sync the publications list" > Run workflow), this copies
+# the library's catalog from the library Worker into _data/library.json, which the publications
+# list (_includes/publication-list.html) renders. If nothing changed, it does nothing. If the
+# catalog changed, it commits the new file and asks GitHub Pages to rebuild the site.
+#
+# arpc-publisher's 903_link_io_site.R writes the same file, byte for byte, so the two never fight:
+# whichever runs first, the other finds nothing to change.
+
+name: Sync the publications list
+
+on:
+  schedule:
+    - cron: "17 7 * * *"          # every day at 07:17 UTC (01:17 Central)
+  workflow_dispatch:
+
+permissions:
+  contents: write                 # to commit _data/library.json
+  pages: write                    # to ask GitHub Pages to rebuild
+
+concurrency:
+  group: sync-library
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the library's catalog
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://library.arpc-ndsu.workers.dev/catalog.json -o "$RUNNER_TEMP/library.json"
+          # A catalog, not an error page: a non-empty list whose entries have a slug and urls.
+          jq -e 'type == "array" and length > 0 and all(.[]; has("slug") and has("title") and has("urls"))' \
+            "$RUNNER_TEMP/library.json" > /dev/null
+
+      - name: Commit it if it changed
+        id: commit
+        run: |
+          mkdir -p _data
+          if [ -f _data/library.json ] && cmp -s "$RUNNER_TEMP/library.json" _data/library.json; then
+            echo "The publications list is up to date."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/library.json" _data/library.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/library.json
+          git commit -m "Sync the publications list with the library ($(jq length _data/library.json) publications)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A push made with the workflow's own token may not start a Pages build by itself; ask for one.
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; it will build on the next push."
