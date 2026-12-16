@@ -124,7 +124,7 @@
     if (k === 'author') return c.dataset.authors.indexOf(' ' + v + ' ') > -1;
     return c.dataset[k] === v;
   }
-  // Add how many publications each choice has, and drop authors with none.
+  /* Add how many publications each choice has, and drop authors with none. */
   sels.forEach(function (sel) {
     [].slice.call(sel.options).forEach(function (o) {
       if (!o.value) return;
