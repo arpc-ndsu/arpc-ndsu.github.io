@@ -15,10 +15,10 @@
 {% endcomment %}
 {% assign pubs = site.data.library %}
 <style>
-.arpc-pubs{--ap-stage:#FAFAF8;--ap-card:#FFFFFF;--ap-ink:#14171A;--ap-ink2:#4B5257;--ap-mut:#868D94;--ap-rule:#DEDFD9;--ap-rule2:#EBECE6;--ap-etch:#1B3A2F;--ap-etch-soft:rgba(27,58,47,.22);
+.arpc-pubs{--ap-paper:#F1F2EE;--ap-stage:#FAFAF8;--ap-accent:#FFC82E;--ap-dark:#064B3B;--ap-card:#FFFFFF;--ap-ink:#14171A;--ap-ink2:#4B5257;--ap-mut:#868D94;--ap-rule:#DEDFD9;--ap-rule2:#EBECE6;--ap-etch:#1B3A2F;--ap-etch-soft:rgba(27,58,47,.22);
   --ap-sans:"Wix Madefor Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --ap-display:"Wix Madefor Display","Wix Madefor Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
-  font-family:var(--ap-sans);color:var(--ap-ink);margin-top:1rem;}
+  font-family:var(--ap-sans);color:var(--ap-ink);background:var(--ap-paper);padding:14px;border-radius:4px;margin-top:1rem;}
 .arpc-pubs [hidden]{display:none !important;}
 .arpc-pubs .pubchips{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;}
 .arpc-pubs .chiprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
@@ -29,7 +29,7 @@
 .arpc-pubs .pubfind{font:13px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:5px 13px;background:var(--ap-card);color:var(--ap-ink);flex:1 1 220px;max-width:340px;}
 .arpc-pubs .pubfind:focus{outline:none;border-color:var(--ap-etch);}
 .arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0 0 10px;}
-.arpc-pubs .publist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;align-items:stretch;}
+.arpc-pubs .publist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px;align-items:stretch;}
 .arpc-pubs .pubcard{display:flex;gap:16px;padding:16px 18px;background:var(--ap-card);border:1px solid var(--ap-rule);border-radius:3px;}
 .arpc-pubs .pubthumb{flex:none;align-self:flex-start;width:104px;aspect-ratio:433/560;box-shadow:0 1px 4px rgba(20,23,26,.12);border:1px solid var(--ap-rule2);border-radius:2px;overflow:hidden;background:var(--ap-stage);display:flex;align-items:center;justify-content:center;}
 .arpc-pubs .pubthumb a{display:block;width:100%;height:100%;}
@@ -43,8 +43,8 @@
 .arpc-pubs .pubacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;}
 .arpc-pubs .pillbtn{flex:none;font:600 12.5px var(--ap-sans);color:var(--ap-etch);background:var(--ap-card);border:1px solid var(--ap-etch-soft);border-radius:3px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
 .arpc-pubs .pillbtn:hover{border-color:var(--ap-etch);background:var(--ap-stage);text-decoration:none;}
-.arpc-pubs .pillbtn.pubgo{background:var(--ap-etch);border-color:var(--ap-etch);color:#fff;}
-.arpc-pubs .pillbtn.pubgo:hover{filter:brightness(1.15);}
+.arpc-pubs .pillbtn.pubgo{background:var(--ap-accent);border-color:var(--ap-accent);color:var(--ap-dark);}
+.arpc-pubs .pillbtn.pubgo:hover{background:#fff;border-color:var(--ap-accent);}
 .arpc-pubs .pubcite{margin-top:10px;padding:10px 12px;background:var(--ap-stage);border:1px solid var(--ap-rule2);border-radius:2px;}
 .arpc-pubs .pubcite p{margin:0 0 8px;font-size:12.5px;color:var(--ap-ink);user-select:all;}
 .arpc-pubs .mut{color:var(--ap-mut);font-style:italic;}
@@ -57,7 +57,7 @@
     <div class="chiprow"><span class="lb">Find</span><input class="pubfind" id="pubFind" type="search" placeholder="Title, author or keyword" aria-label="Search publications"></div>
     <div class="chiprow"><span class="lb">Type</span>
       <button class="chip" type="button" data-k="type" data-v="" aria-pressed="true">All</button>
-      {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<button class="chip" type="button" data-k="type" data-v="{{ t }}" aria-pressed="false">{{ t | remove_first: "ARPC " }}</button>{% endfor %}
+      {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<button class="chip" type="button" data-k="type" data-v="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
     </div>
     <div class="chiprow"><span class="lb">Year</span>
       <button class="chip" type="button" data-k="year" data-v="" aria-pressed="true">All</button>
@@ -69,21 +69,22 @@
   <div class="publist" id="pubCards">
   {% for p in pubs %}
     {% capture authors %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% unless forloop.first %}{% if forloop.last %}, & {% else %}, {% endif %}{% endunless %}{{ a.family }}, {{ init }}{% endfor %}{% endcapture %}
+    {% capture byline %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% if forloop.first %}{{ a.family }}, {{ init }}{% else %}{% if forloop.last %}, and {{ init }} {{ a.family }}{% else %}, {{ init }} {{ a.family }}{% endif %}{% endif %}{% endfor %}{% endcapture %}
     {% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
     {% capture cite %}{{ authors }} ({{ p.volume }}). {{ p.title }} ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}{% endcapture %}
     {% assign initials = p.series | remove_first: "ARPC " | split: " " %}
     <article class="pubcard" data-type="{{ p.series }}" data-year="{{ p.volume }}"
-       data-hay="{{ p.title | downcase | escape }} {{ authors | downcase | escape }} {{ p.keywords | join: ' ' | downcase | escape }} {{ number | downcase }} {{ p.volume }}-{{ p.issue }}">
+       data-hay="{{ p.title | downcase | escape }} {{ byline | downcase | escape }} {{ p.keywords | join: ' ' | downcase | escape }} {{ number | downcase }} {{ p.volume }}-{{ p.issue }}">
       {% assign thumb = p.urls.cover | default: p.urls.preview %}
       <div class="pubthumb">{% if thumb %}<a href="{{ p.urls.html | default: p.urls.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" loading="lazy" decoding="async"></a>{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
       <div class="pubbody">
         <div class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</div>
         <h2 title="{{ p.title | escape }}">{{ p.title }}</h2>
-        <div class="pubby" title="{{ authors | strip | escape }}">{{ authors | strip | escape }}</div>
+        <div class="pubby" title="{{ byline | strip | escape }}">{{ byline | strip | escape }}</div>
         <p class="pubabs">{{ p.abstract | strip_html | escape }}</p>
         <div class="pubacts">
-          {% if p.urls.html %}<a class="pillbtn pubgo" href="{{ p.urls.html }}">Read online</a>{% endif %}
-          {% if p.urls.pdf %}<a class="pillbtn{% unless p.urls.html %} pubgo{% endunless %}" href="{{ p.urls.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+          <a class="pillbtn pubgo" href="{{ p.urls.html | default: p.urls.pdf }}">Read here</a>
+          {% if p.urls.pdf %}<a class="pillbtn" href="{{ p.urls.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
           {% if p.doi %}<a class="pillbtn" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
           <button class="pillbtn" type="button" data-cite aria-expanded="false">Cite</button>
         </div>
