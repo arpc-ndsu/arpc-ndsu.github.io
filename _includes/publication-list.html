@@ -1,5 +1,8 @@
 {% comment %}
-  The publication list, filtered in the browser.
+  The publication list, styled after the Publications tab of the ARPC explorers
+  (arpcFCIPcoverage's explorer): chip filters for type and year, and one card per
+  publication with its cover, number, title, authors, abstract and Read online / PDF /
+  Cite / DOI buttons.
 
   The list comes from _data/library.json: the ARPC library's catalog, newest first, written by
   arpc-publisher (903_link_io_site.R) and refreshed every night by .github/workflows/sync-library.yml
@@ -7,92 +10,150 @@
   interactive edition -- points at the library; this site keeps no copies. Edit a publication in
   arpc-publisher (its entry.yml), not here.
 
-  EVERY ENTRY IS RENDERED INTO THE PAGE and the filters only hide rows. That is the opposite of
-  fetching results as someone types, and deliberately: a crawler -- and a reader with no
-  JavaScript -- gets every publication and every link, rather than an empty list and a search box
-  that does nothing.
+  EVERY ENTRY IS RENDERED INTO THE PAGE and the filters only hide cards, so a crawler -- and a
+  reader with no JavaScript -- gets every publication and every link.
 {% endcomment %}
 {% assign pubs = site.data.library %}
 <style>
-.pub-controls{display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;margin:1rem 0 0.25rem;}
-.pub-controls input,.pub-controls select{font:inherit;padding:0.45rem 0.6rem;border:1px solid var(--global-border-color);border-radius:8px;background:transparent;color:var(--global-text-color);}
-.pub-controls input{flex:1 1 240px;min-width:200px;}
-.pub-count{font-size:0.8rem;color:var(--global-text-color-light);margin:0.35rem 0 0.5rem;}
-.pub-item[hidden],.pub-empty[hidden]{display:none !important;}
-.pub-item{display:flex;gap:0.9rem;align-items:flex-start;padding:0.7rem 0;border-bottom:1px solid var(--global-border-color);line-height:1.55;}
-.pub-cover{flex:0 0 64px;}
-.pub-cover img{display:block;width:64px;height:auto;border:1px solid var(--global-border-color);border-radius:3px;}
-.pub-body{flex:1 1 auto;min-width:0;}
-.pub-item .ti{font-weight:600;}
-.pub-item .me{font-size:0.82rem;color:var(--global-text-color-light);margin-top:0.1rem;}
-.pub-links{margin-top:0.3rem;}
-.pub-links a{font-size:0.85rem;margin-right:0.9rem;white-space:nowrap;}
-.pub-live{font-size:0.7rem;letter-spacing:0.04em;text-transform:uppercase;font-weight:700;color:var(--global-link-color);border:1px solid var(--global-link-color);border-radius:4px;padding:0.05rem 0.35rem;margin-left:0.4rem;vertical-align:0.08em;}
-.pub-empty{color:var(--global-text-color-light);font-style:italic;margin:0.8rem 0;}
+.arpc-pubs{--ap-stage:#FAFAF8;--ap-card:#FFFFFF;--ap-ink:#14171A;--ap-ink2:#4B5257;--ap-mut:#868D94;--ap-rule:#DEDFD9;--ap-rule2:#EBECE6;--ap-etch:#1B3A2F;--ap-etch-soft:rgba(27,58,47,.22);
+  --ap-sans:"Wix Madefor Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ap-display:"Wix Madefor Display","Wix Madefor Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-family:var(--ap-sans);color:var(--ap-ink);margin-top:1rem;}
+.arpc-pubs [hidden]{display:none !important;}
+.arpc-pubs .pubchips{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;}
+.arpc-pubs .chiprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.arpc-pubs .lb{font:10.5px var(--ap-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ap-mut);min-width:44px;}
+.arpc-pubs .chip{font:12.5px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:4px 12px;background:var(--ap-card);cursor:pointer;color:var(--ap-ink2);}
+.arpc-pubs .chip:hover{border-color:var(--ap-etch-soft);color:var(--ap-ink);}
+.arpc-pubs .chip[aria-pressed=true]{background:var(--ap-etch);border-color:var(--ap-etch);color:#fff;}
+.arpc-pubs .pubfind{font:13px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:5px 13px;background:var(--ap-card);color:var(--ap-ink);flex:1 1 220px;max-width:340px;}
+.arpc-pubs .pubfind:focus{outline:none;border-color:var(--ap-etch);}
+.arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0 0 10px;}
+.arpc-pubs .publist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:14px;align-items:stretch;}
+.arpc-pubs .pubcard{display:flex;gap:16px;padding:16px 18px;background:var(--ap-card);border:1px solid var(--ap-rule);border-radius:3px;}
+.arpc-pubs .pubthumb{flex:none;align-self:flex-start;width:104px;aspect-ratio:433/560;box-shadow:0 1px 4px rgba(20,23,26,.12);border:1px solid var(--ap-rule2);border-radius:2px;overflow:hidden;background:var(--ap-stage);display:flex;align-items:center;justify-content:center;}
+.arpc-pubs .pubthumb a{display:block;width:100%;height:100%;}
+.arpc-pubs .pubthumb img{width:100%;height:100%;object-fit:cover;display:block;margin:0;}
+.arpc-pubs .pubthumb .ph{font:600 20px var(--ap-display);color:var(--ap-etch);opacity:.55;letter-spacing:.04em;}
+.arpc-pubs .pubbody{min-width:0;flex:1;display:flex;flex-direction:column;}
+.arpc-pubs .pubmeta{font:10px var(--ap-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ap-mut);margin:0 0 4px;}
+.arpc-pubs .pubcard h2{font:600 16.5px/1.3 var(--ap-display);margin:0 0 5px;padding:0;border:0;letter-spacing:-.01em;color:var(--ap-ink);min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.arpc-pubs .pubby{font-size:12.5px;line-height:1.4;min-height:1.4em;color:var(--ap-ink2);margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.arpc-pubs .pubabs{margin:0 0 11px;color:var(--ap-ink2);font-size:13px;line-height:1.5;min-height:4.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.arpc-pubs .pubacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;}
+.arpc-pubs .pillbtn{flex:none;font:600 12.5px var(--ap-sans);color:var(--ap-etch);background:var(--ap-card);border:1px solid var(--ap-etch-soft);border-radius:3px;padding:6px 13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.arpc-pubs .pillbtn:hover{border-color:var(--ap-etch);background:var(--ap-stage);text-decoration:none;}
+.arpc-pubs .pillbtn.pubgo{background:var(--ap-etch);border-color:var(--ap-etch);color:#fff;}
+.arpc-pubs .pillbtn.pubgo:hover{filter:brightness(1.15);}
+.arpc-pubs .pubcite{margin-top:10px;padding:10px 12px;background:var(--ap-stage);border:1px solid var(--ap-rule2);border-radius:2px;}
+.arpc-pubs .pubcite p{margin:0 0 8px;font-size:12.5px;color:var(--ap-ink);user-select:all;}
+.arpc-pubs .mut{color:var(--ap-mut);font-style:italic;}
+@media (max-width:620px){.arpc-pubs .pubcard{gap:12px;padding:14px;}.arpc-pubs .pubthumb{width:76px;}}
 </style>
 
-<div class="pub-controls">
-  <input id="pub-search" type="search" placeholder="Search title, author or year" aria-label="Search publications">
-  <select id="pub-type" aria-label="Filter by type">
-    <option value="">All types</option>
-    <option value="ARPC Brief">ARPC Brief</option>
-    <option value="ARPC Report">ARPC Report</option>
-    <option value="ARPC White Paper">ARPC White Paper</option>
-    <option value="ARPC Working Paper">ARPC Working Paper</option>
-  </select>
-  <select id="pub-year" aria-label="Filter by year">
-    <option value="">All years</option>
-    {% assign years = pubs | map: "volume" | uniq | sort | reverse %}
-    {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
-  </select>
-</div>
-<p class="pub-count" id="pub-count">{{ pubs | size }} publications</p>
-
-<div id="pub-list">
-{% for p in pubs %}
-  {% capture authors %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% if forloop.first %}{{ a.family }}, {{ init }}{% else %}{% if forloop.last %}, and {{ init }} {{ a.family }}{% else %}, {{ init }} {{ a.family }}{% endif %}{% endif %}{% endfor %}{% endcapture %}
-  {% assign number = p.volume | append: "-" | append: p.issue %}
-  <div class="pub-item" data-type="{{ p.series }}" data-year="{{ p.volume }}"
-       data-hay="{{ p.title | downcase | escape }} {{ authors | downcase | escape }} {{ p.volume }} {{ p.series | downcase }} {{ number }}">
-    {% if p.urls.cover %}<div class="pub-cover"><a href="{{ p.urls.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ p.urls.cover }}" alt="" loading="lazy" width="64"></a></div>{% endif %}
-    <div class="pub-body">
-      <div class="ti">{{ p.title }}{% if p.urls.html %}<span class="pub-live">Interactive</span>{% endif %}</div>
-      <div class="me">{% if authors != "" %}{{ authors }} &middot; {% endif %}{{ p.series }} {{ number }} &middot; {{ p.date | date: "%B %-d, %Y" }}</div>
-      <div class="pub-links">
-        {% if p.urls.html %}<a href="{{ p.urls.html }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Read online</a>{% endif %}
-        {% if p.urls.pdf %}<a href="{{ p.urls.pdf }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF</a>{% endif %}
-        {% if p.doi %}<a href="https://doi.org/{{ p.doi }}"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a>{% endif %}
-      </div>
+{% assign years = pubs | map: "volume" | uniq | sort | reverse %}
+<div class="arpc-pubs">
+  <div class="pubchips" id="pubChips">
+    <div class="chiprow"><span class="lb">Find</span><input class="pubfind" id="pubFind" type="search" placeholder="Title, author or keyword" aria-label="Search publications"></div>
+    <div class="chiprow"><span class="lb">Type</span>
+      <button class="chip" type="button" data-k="type" data-v="" aria-pressed="true">All</button>
+      {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<button class="chip" type="button" data-k="type" data-v="{{ t }}" aria-pressed="false">{{ t | remove_first: "ARPC " }}</button>{% endfor %}
+    </div>
+    <div class="chiprow"><span class="lb">Year</span>
+      <button class="chip" type="button" data-k="year" data-v="" aria-pressed="true">All</button>
+      {% for y in years %}<button class="chip" type="button" data-k="year" data-v="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
     </div>
   </div>
-{% endfor %}
+  <p class="pubcount" id="pubCount">{{ pubs | size }} publications</p>
+
+  <div class="publist" id="pubCards">
+  {% for p in pubs %}
+    {% capture authors %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% unless forloop.first %}{% if forloop.last %}, & {% else %}, {% endif %}{% endunless %}{{ a.family }}, {{ init }}{% endfor %}{% endcapture %}
+    {% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
+    {% capture cite %}{{ authors }} ({{ p.volume }}). {{ p.title }} ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}{% endcapture %}
+    {% assign initials = p.series | remove_first: "ARPC " | split: " " %}
+    <article class="pubcard" data-type="{{ p.series }}" data-year="{{ p.volume }}"
+       data-hay="{{ p.title | downcase | escape }} {{ authors | downcase | escape }} {{ p.keywords | join: ' ' | downcase | escape }} {{ number | downcase }} {{ p.volume }}-{{ p.issue }}">
+      {% assign thumb = p.urls.cover | default: p.urls.preview %}
+      <div class="pubthumb">{% if thumb %}<a href="{{ p.urls.html | default: p.urls.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" loading="lazy" decoding="async"></a>{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
+      <div class="pubbody">
+        <div class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</div>
+        <h2 title="{{ p.title | escape }}">{{ p.title }}</h2>
+        <div class="pubby" title="{{ authors | strip | escape }}">{{ authors | strip | escape }}</div>
+        <p class="pubabs">{{ p.abstract | strip_html | escape }}</p>
+        <div class="pubacts">
+          {% if p.urls.html %}<a class="pillbtn pubgo" href="{{ p.urls.html }}">Read online</a>{% endif %}
+          {% if p.urls.pdf %}<a class="pillbtn{% unless p.urls.html %} pubgo{% endunless %}" href="{{ p.urls.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+          {% if p.doi %}<a class="pillbtn" href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+          <button class="pillbtn" type="button" data-cite aria-expanded="false">Cite</button>
+        </div>
+        <div class="pubcite" hidden><p>{{ cite | strip | escape }}</p><button class="pillbtn" type="button" data-copycite>Copy citation</button></div>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="mut" id="pubNone" hidden>No publication matches.</p>
 </div>
-<p class="pub-empty" id="pub-none" hidden>No publications match those filters.</p>
 
 <script>
 (function () {
-  var items = [].slice.call(document.querySelectorAll('#pub-list .pub-item'));
-  var q = document.getElementById('pub-search');
-  var ty = document.getElementById('pub-type');
-  var yr = document.getElementById('pub-year');
-  var count = document.getElementById('pub-count');
-  var none = document.getElementById('pub-none');
+  var root = document.querySelector('.arpc-pubs');
+  if (!root) return;
+  var cards = [].slice.call(root.querySelectorAll('.pubcard'));
+  var find = document.getElementById('pubFind');
+  var count = document.getElementById('pubCount');
+  var none = document.getElementById('pubNone');
+  var want = { type: '', year: '' };
 
   function apply() {
-    var s = q.value.trim().toLowerCase(), t = ty.value, y = yr.value, n = 0;
-    items.forEach(function (it) {
-      var ok = (!s || it.dataset.hay.indexOf(s) > -1) &&
-               (!t || it.dataset.type === t) &&
-               (!y || it.dataset.year === y);
-      it.hidden = !ok;
+    var s = find.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) {
+      var ok = (!want.type || c.dataset.type === want.type) &&
+               (!want.year || c.dataset.year === want.year) &&
+               (!s || c.dataset.hay.indexOf(s) > -1);
+      c.hidden = !ok;
       if (ok) n++;
     });
     count.textContent = n + (n === 1 ? ' publication' : ' publications');
     none.hidden = n > 0;
   }
-  [q, ty, yr].forEach(function (el) {
-    el.addEventListener('input', apply);
-    el.addEventListener('change', apply);
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacy(text); });
+    return Promise.resolve(legacy(text));
+  }
+  function legacy(text) {
+    try {
+      var t = document.createElement('textarea');
+      t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = document.execCommand('copy'); t.remove(); return ok;
+    } catch (e) { return false; }
+  }
+
+  root.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (chip) {
+      want[chip.dataset.k] = chip.dataset.v;
+      root.querySelectorAll('.chip[data-k="' + chip.dataset.k + '"]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
+      });
+      return apply();
+    }
+    var cite = e.target.closest('[data-cite]');
+    if (cite) {
+      var box = cite.closest('.pubbody').querySelector('.pubcite');
+      box.hidden = !box.hidden;
+      cite.setAttribute('aria-expanded', String(!box.hidden));
+      return;
+    }
+    var cp = e.target.closest('[data-copycite]');
+    if (cp) {
+      copy(cp.previousElementSibling.textContent).then(function (ok) {
+        cp.textContent = ok ? 'Copied' : 'Select the text and copy it';
+      });
+    }
   });
+  find.addEventListener('input', apply);
 })();
 </script>
