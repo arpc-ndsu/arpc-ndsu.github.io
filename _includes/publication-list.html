@@ -1,6 +1,6 @@
 {% comment %}
   The publication list, styled after the Publications tab of the ARPC explorers
-  (arpcFCIPcoverage's explorer): chip filters for type and year, and one card per
+  (arpcFCIPcoverage's explorer): dropdown filters for type, year and ARPC author, and one card per
   publication with its cover, number, title, authors, abstract and Read online / PDF /
   Cite / DOI buttons.
 
@@ -20,12 +20,15 @@
   --ap-display:"Wix Madefor Display","Wix Madefor Text",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
   font-family:var(--ap-sans);color:var(--ap-ink);background:var(--ap-paper);padding:14px;border-radius:4px;margin-top:1rem;}
 .arpc-pubs [hidden]{display:none !important;}
-.arpc-pubs .pubchips{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;}
+.arpc-pubs .pubchips{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;}
 .arpc-pubs .chiprow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .arpc-pubs .lb{font:10.5px var(--ap-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ap-mut);min-width:44px;}
-.arpc-pubs .chip{font:12.5px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:4px 12px;background:var(--ap-card);cursor:pointer;color:var(--ap-ink2);}
-.arpc-pubs .chip:hover{border-color:var(--ap-etch-soft);color:var(--ap-ink);}
-.arpc-pubs .chip[aria-pressed=true]{background:var(--ap-etch);border-color:var(--ap-etch);color:#fff;}
+.arpc-pubs .pubsel{font:12.5px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:5px 30px 5px 13px;background:var(--ap-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234B5257' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ap-ink2);cursor:pointer;-webkit-appearance:none;appearance:none;min-width:150px;}
+.arpc-pubs .pubsel:hover{border-color:var(--ap-etch-soft);color:var(--ap-ink);}
+.arpc-pubs .pubsel:focus{outline:none;border-color:var(--ap-etch);}
+.arpc-pubs .pubsel.on{background-color:var(--ap-etch);border-color:var(--ap-etch);color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E");}
+.arpc-pubs .pubsel option{background:#fff;color:var(--ap-ink);}
+.arpc-pubs .pubreset{font:12.5px var(--ap-sans);background:none;border:0;color:var(--ap-etch);text-decoration:underline;cursor:pointer;padding:4px 6px;}
 .arpc-pubs .pubfind{font:13px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:5px 13px;background:var(--ap-card);color:var(--ap-ink);flex:1 1 220px;max-width:340px;}
 .arpc-pubs .pubfind:focus{outline:none;border-color:var(--ap-etch);}
 .arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0 0 10px;}
@@ -51,17 +54,27 @@
 @media (max-width:620px){.arpc-pubs .pubcard{gap:12px;padding:14px;}.arpc-pubs .pubthumb{width:76px;}}
 </style>
 
+{% comment %} ARPC authors offered in the author filter: the team at https://www.arpc-ndsu.com/team who have
+  publications in the library, as Family|Given. A card matches on surname plus first initial. {% endcomment %}
+{% assign arpc_authors = "Arita|Shawn;Attah|Festus;Chakravorty|Rwit;Childress|Geoffrey;Gammans|Matthew;Ghorbani|Khashi;Jore|Kyle;Keeler|James;Keller|Andrew;Kim|Jiyeon;Steinbach|Sandro;Tsiboe|Francis;Turner|Dylan;Wang|Ming;Zhang|Yifei" | split: ";" %}
 {% assign years = pubs | map: "volume" | uniq | sort | reverse %}
 <div class="arpc-pubs">
   <div class="pubchips" id="pubChips">
     <div class="chiprow"><span class="lb">Find</span><input class="pubfind" id="pubFind" type="search" placeholder="Title, author or keyword" aria-label="Search publications"></div>
-    <div class="chiprow"><span class="lb">Type</span>
-      <button class="chip" type="button" data-k="type" data-v="" aria-pressed="true">All</button>
-      {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<button class="chip" type="button" data-k="type" data-v="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
-    </div>
-    <div class="chiprow"><span class="lb">Year</span>
-      <button class="chip" type="button" data-k="year" data-v="" aria-pressed="true">All</button>
-      {% for y in years %}<button class="chip" type="button" data-k="year" data-v="{{ y }}" aria-pressed="false">{{ y }}</button>{% endfor %}
+    <div class="chiprow"><span class="lb">Filter</span>
+      <select class="pubsel" id="pubType" data-k="type" aria-label="Type">
+        <option value="">All types</option>
+        {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+      </select>
+      <select class="pubsel" id="pubYear" data-k="year" aria-label="Year">
+        <option value="">All years</option>
+        {% for y in years %}<option value="{{ y }}">{{ y }}</option>{% endfor %}
+      </select>
+      <select class="pubsel" id="pubAuthor" data-k="author" aria-label="ARPC author">
+        <option value="">All ARPC authors</option>
+        {% for a in arpc_authors %}{% assign f = a | split: "|" %}<option value="{{ f[0] | downcase }}-{{ f[1] | slice: 0 | downcase }}">{{ f[0] }}, {{ f[1] }}</option>{% endfor %}
+      </select>
+      <button class="pubreset" type="button" id="pubReset" hidden>Clear</button>
     </div>
   </div>
   <p class="pubcount" id="pubCount">{{ pubs | size }} publications</p>
@@ -73,7 +86,7 @@
     {% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
     {% capture cite %}{{ authors }} ({{ p.volume }}). {{ p.title }} ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}{% endcapture %}
     {% assign initials = p.series | remove_first: "ARPC " | split: " " %}
-    <article class="pubcard" data-type="{{ p.series }}" data-year="{{ p.volume }}"
+    <article class="pubcard" data-type="{{ p.series }}" data-year="{{ p.volume }}" data-authors=" {% for a in p.authors %}{{ a.family | downcase }}-{{ a.given | slice: 0 | downcase }} {% endfor %}"
        data-hay="{{ p.title | downcase | escape }} {{ byline | downcase | escape }} {{ p.keywords | join: ' ' | downcase | escape }} {{ number | downcase }} {{ p.volume }}-{{ p.issue }}">
       {% assign thumb = p.urls.cover | default: p.urls.preview %}
       <div class="pubthumb">{% if thumb %}<a href="{{ p.urls.html | default: p.urls.pdf }}" tabindex="-1" aria-hidden="true"><img src="{{ thumb }}" alt="" loading="lazy" decoding="async"></a>{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
@@ -104,17 +117,32 @@
   var find = document.getElementById('pubFind');
   var count = document.getElementById('pubCount');
   var none = document.getElementById('pubNone');
-  var want = { type: '', year: '' };
+  var sels = [].slice.call(root.querySelectorAll('.pubsel'));
+  var reset = document.getElementById('pubReset');
+  function match(c, k, v) {
+    if (!v) return true;
+    if (k === 'author') return c.dataset.authors.indexOf(' ' + v + ' ') > -1;
+    return c.dataset[k] === v;
+  }
+  // Add how many publications each choice has, and drop authors with none.
+  sels.forEach(function (sel) {
+    [].slice.call(sel.options).forEach(function (o) {
+      if (!o.value) return;
+      var n = cards.filter(function (c) { return match(c, sel.dataset.k, o.value); }).length;
+      if (!n) o.remove(); else o.textContent += ' (' + n + ')';
+    });
+  });
 
   function apply() {
     var s = find.value.trim().toLowerCase(), n = 0;
     cards.forEach(function (c) {
-      var ok = (!want.type || c.dataset.type === want.type) &&
-               (!want.year || c.dataset.year === want.year) &&
+      var ok = sels.every(function (sel) { return match(c, sel.dataset.k, sel.value); }) &&
                (!s || c.dataset.hay.indexOf(s) > -1);
       c.hidden = !ok;
       if (ok) n++;
     });
+    sels.forEach(function (sel) { sel.classList.toggle('on', !!sel.value); });
+    reset.hidden = !(s || sels.some(function (sel) { return sel.value; }));
     count.textContent = n + (n === 1 ? ' publication' : ' publications');
     none.hidden = n > 0;
   }
@@ -133,12 +161,8 @@
   }
 
   root.addEventListener('click', function (e) {
-    var chip = e.target.closest('.chip');
-    if (chip) {
-      want[chip.dataset.k] = chip.dataset.v;
-      root.querySelectorAll('.chip[data-k="' + chip.dataset.k + '"]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b === chip ? 'true' : 'false');
-      });
+    if (e.target === reset) {
+      find.value = ''; sels.forEach(function (sel) { sel.value = ''; });
       return apply();
     }
     var cite = e.target.closest('[data-cite]');
@@ -156,5 +180,6 @@
     }
   });
   find.addEventListener('input', apply);
+  sels.forEach(function (sel) { sel.addEventListener('change', apply); });
 })();
 </script>
