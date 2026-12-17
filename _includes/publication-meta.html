@@ -1,0 +1,80 @@
+{% comment %}
+  Head tags for one publication's page (_publications/<slug>.md), from its entry in
+  _data/library.json: Google Scholar's citation_* tags, links to the PDF and the plain-text
+  edition, and schema.org data for search engines and AI tools. Included by _includes/head/custom.html.
+{% endcomment %}
+{%- assign p = site.data.library | where: "slug", page.slug | first -%}
+{%- if p -%}
+{%- assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue -%}
+{%- assign page_url = page.url | prepend: site.url -%}
+{%- assign thumb = p.urls.cover | default: p.urls.preview -%}
+<meta name="citation_title" content="{{ p.title | escape }}">
+{%- for a in p.authors %}
+<meta name="citation_author" content="{{ a.family | escape }}, {{ a.given | escape }}">
+{%- endfor %}
+<meta name="citation_publication_date" content="{{ p.date | date: '%Y/%m/%d' }}">
+<meta name="citation_date" content="{{ p.date | date: '%Y/%m/%d' }}">
+<meta name="citation_technical_report_institution" content="Agricultural Risk Policy Center, North Dakota State University">
+<meta name="citation_technical_report_number" content="{{ number }}">
+<meta name="citation_publisher" content="Agricultural Risk Policy Center, North Dakota State University">
+<meta name="citation_language" content="{{ p.language | default: 'en' }}">
+{%- if p.pages %}
+<meta name="citation_num_pages" content="{{ p.pages }}">
+{%- endif %}
+{%- if p.keywords.size > 0 %}
+<meta name="citation_keywords" content="{{ p.keywords | join: '; ' | escape }}">
+{%- endif %}
+{%- if p.doi %}
+<meta name="citation_doi" content="{{ p.doi }}">
+{%- endif %}
+<meta name="citation_abstract_html_url" content="{{ page_url }}">
+{%- if p.urls.pdf %}
+<meta name="citation_pdf_url" content="{{ p.urls.pdf }}">
+<link rel="alternate" type="application/pdf" href="{{ p.urls.pdf }}" title="PDF">
+{%- endif %}
+{%- if p.urls.html %}
+<meta name="citation_fulltext_html_url" content="{{ p.urls.html }}">
+{%- endif %}
+{%- if p.urls.md %}
+<link rel="alternate" type="text/markdown" href="{{ p.urls.md }}" title="Plain-text edition">
+{%- endif %}
+{%- if thumb %}
+<meta property="og:image" content="{{ thumb }}">
+{%- endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": {{ page_url | jsonify }},
+  "url": {{ page_url | jsonify }},
+  "name": {{ p.title | jsonify }},
+  "headline": {{ p.title | jsonify }},
+  "abstract": {{ p.abstract | strip_html | jsonify }},
+  "datePublished": {{ p.date | jsonify }},
+  "inLanguage": {{ p.language | default: "en" | jsonify }},
+  "author": [{% for a in p.authors %}{"@type": "Person", "name": {{ a.given | append: " " | append: a.family | jsonify }}, "familyName": {{ a.family | jsonify }}, "givenName": {{ a.given | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "publisher": {"@type": "Organization", "name": "Agricultural Risk Policy Center, North Dakota State University", "url": "https://www.arpc-ndsu.com/"},
+  "isPartOf": {"@type": "CreativeWorkSeries", "name": {{ p.series | jsonify }}},
+  "identifier": {{ number | jsonify }},
+  {%- if p.doi %}
+  "sameAs": {{ "https://doi.org/" | append: p.doi | jsonify }},
+  {%- endif %}
+  {%- if p.keywords.size > 0 %}
+  "keywords": {{ p.keywords | jsonify }},
+  {%- endif %}
+  {%- if thumb %}
+  "image": {{ thumb | jsonify }},
+  {%- endif %}
+  "isAccessibleForFree": true,
+  "encoding": [
+    {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": {{ p.urls.pdf | jsonify }}}
+    {%- if p.urls.md %},
+    {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": {{ p.urls.md | jsonify }}}
+    {%- endif %}
+    {%- if p.urls.html %},
+    {"@type": "MediaObject", "encodingFormat": "text/html", "contentUrl": {{ p.urls.html | jsonify }}}
+    {%- endif %}
+  ]
+}
+</script>
+{%- endif -%}

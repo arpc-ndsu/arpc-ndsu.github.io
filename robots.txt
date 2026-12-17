@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /robots.txt
+sitemap: false
+---
+# What the Agricultural Risk Policy Center allows (https://contentsignals.org):
+#   search    yes  - index the site and link to it
+#   ai-input  yes  - read it to answer a question, citing it (AI search, AI answers)
+#   ai-train  no   - do not use it to train or fine-tune AI models
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+# Crawlers that collect only for training AI models. The search and answer crawlers of the same
+# companies (Googlebot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
+# Applebot) are not listed, so they may read everything.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

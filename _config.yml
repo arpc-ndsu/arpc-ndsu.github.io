@@ -62,7 +62,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
+      layout: publication
       author_profile: true
       share: true
 
@@ -81,18 +81,9 @@ plugins:
   - jekyll-redirect-from
   - jemoji
 
-# A REPORT IS NOT A JEKYLL PAGE. The interactive editions are complete, self
-# contained HTML documents with their own <html> element, so they are copied
-# through untouched rather than wrapped in a layout. Jekyll skips anything it
-# does not recognise, but `include` makes it explicit and survives a future
-# `exclude` rule that would otherwise catch them.
-include:
-  - publications
-
 exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
   - .bundle
   - README.md
-  - publications/README.md

@@ -27,6 +27,8 @@ usually edited. Everything the site actually says comes from:
 | `_config.yml` | site title, description, the sidebar identity |
 | `_data/navigation.yml` | the top navigation |
 | `_data/library.json` | every publication: the ARPC library's catalog (generated; do not edit) |
+| `_publications/<slug>.md` | one page per publication, front matter only (generated; do not edit) |
+| `robots.txt`, `llms.txt` | what crawlers may do, and a plain list of the site for AI tools |
 | `_data/software.yml` | the Software and Tools page |
 | `_data/datasets.yml` | the Data page |
 | `index.md` | the home page |
@@ -48,26 +50,47 @@ The page lists every publication in the **ARPC library**
 catalog, with each publication's links (PDF, cover, interactive edition) at the library. This site
 keeps **no copies** of the files; every link points at the library.
 
-`_data/library.json` is generated, never edited by hand. Two things write it, byte for byte the
-same:
+Each publication also has **its own page**, `/publications/<slug>/`: cover, authors, buttons
+(read, PDF, plain text, DOI), abstract, citation, keywords and JEL codes, and its figures and
+tables with their data. The page file, `_publications/<slug>.md`, holds only the slug, title,
+description and date; `_layouts/publication.html` draws the rest from `_data/library.json`, and
+`_includes/publication-meta.html` adds the head tags search engines read: Google Scholar's
+`citation_*` tags, schema.org data, and links to the PDF and the plain-text edition. That page is
+the publication's **official (canonical) address**: the library sends its PDF, plain text and
+interactive edition back to it. Each card's title on the publications list links to it.
+
+`_data/library.json` and `_publications/` are generated, never edited by hand. Two things write
+them, byte for byte the same:
 
 - **arpc-publisher**'s `data-raw/scripts/903_link_io_site.R`, after it publishes the library
   (`902`): then commit and push this site;
 - **`.github/workflows/sync-library.yml`**, every night at 07:17 UTC and on demand (Actions >
   "Sync the publications list" > Run workflow), which copies the library's `catalog.json` here,
-  commits it if it changed, and asks Pages to rebuild.
+  writes the page files (removing those of publications that left the library), commits if
+  anything changed, and asks Pages to rebuild.
 
 So to add or correct a publication, work in arpc-publisher (its release folder, then `005` and
 the scripts after it), never here. The list itself is `_includes/publication-list.html`: every
 entry is written into the page, and the search box and filters only hide rows, so search engines
 and readers without JavaScript see every publication.
 
+## Search engines and AI tools
+
+- `robots.txt` allows search and AI answers that cite the site, not AI training
+  (`Content-Signal: search=yes, ai-input=yes, ai-train=no`; the crawlers that collect only for
+  training are refused). The library's own `robots.txt` (in arpc-publisher's Worker) says the same:
+  change both together.
+- `llms.txt` lists every publication with its plain-text edition, PDF and page, for AI tools; it
+  is built from `_data/library.json`, so it needs no upkeep.
+- `sitemap.xml` (made by `jekyll-sitemap`) includes every publication's page.
+
 ## Interactive editions
 
 An interactive edition lives in the library beside its PDF, at
 `https://library.arpc-ndsu.workers.dev/<year>/<slug>/`: put it in the publication's release folder
 (`interactive-html/<page>.html`) and arpc-publisher carries it there. Render it with that address,
-so its canonical link, link preview and Google Scholar's PDF URL are right:
+so its relative links work; the library then points its canonical link and `og:url` at the
+publication's page here, and Google Scholar's PDF URL at the library's PDF, as it serves it:
 
 ```r
 arpcEditor::render_arpc_interactive(

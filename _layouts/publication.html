@@ -1,0 +1,82 @@
+---
+layout: single
+---
+{% comment %}
+  One publication's page, at /publications/<slug>/. The page itself (_publications/<slug>.md) holds
+  only the slug, title, description and date; everything shown here comes from the publication's
+  entry in _data/library.json. Those page files are written by arpc-publisher (903_link_io_site.R)
+  and by the nightly sync (.github/workflows/sync-library.yml). Its head tags are in
+  _includes/publication-meta.html.
+{% endcomment %}
+{%- assign p = site.data.library | where: "slug", page.slug | first -%}
+{%- if p -%}
+{%- assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue -%}
+{%- assign thumb = p.urls.cover | default: p.urls.preview -%}
+{%- capture apa -%}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% unless forloop.first %}{% if forloop.last %}, & {% else %}, {% endif %}{% endunless %}{{ a.family }}, {{ init }}{% endfor %}{%- endcapture -%}
+{%- capture names -%}{% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}{%- endcapture -%}
+<style>
+.arpc-pub{--ap-paper:#F1F2EE;--ap-stage:#FAFAF8;--ap-card:#FFFFFF;--ap-ink:#14171A;--ap-ink2:#4B5257;--ap-mut:#868D94;--ap-rule:#DEDFD9;--ap-rule2:#EBECE6;--ap-etch:#1B3A2F;--ap-etch-soft:rgba(27,58,47,.22);--ap-accent:#FFC82E;--ap-dark:#064B3B;color:var(--ap-ink);}
+.arpc-pub .pubhead{display:flex;gap:18px;align-items:flex-start;margin:0 0 1rem;}
+.arpc-pub .pubthumb{flex:none;width:130px;aspect-ratio:433/560;box-shadow:0 1px 4px rgba(20,23,26,.12);border:1px solid var(--ap-rule2);border-radius:2px;overflow:hidden;background:var(--ap-stage);}
+.arpc-pub .pubthumb img{width:100%;height:100%;object-fit:cover;display:block;margin:0;}
+.arpc-pub .pubmeta{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-mut);margin:0 0 .3rem;}
+.arpc-pub .pubby{color:var(--ap-ink2);margin:0 0 .8rem;}
+.arpc-pub .pubacts{display:flex;gap:7px;flex-wrap:wrap;}
+.arpc-pub .pillbtn{font-size:.8rem;font-weight:600;color:var(--ap-etch);background:var(--ap-card);border:1px solid var(--ap-etch-soft);border-radius:3px;padding:6px 13px;text-decoration:none;display:inline-flex;align-items:center;}
+.arpc-pub .pillbtn:hover{border-color:var(--ap-etch);background:var(--ap-stage);text-decoration:none;}
+.arpc-pub .pillbtn.pubgo{background:var(--ap-accent);border-color:var(--ap-accent);color:var(--ap-dark);}
+.arpc-pub .pillbtn.pubgo:hover{background:#fff;}
+.arpc-pub h2{font-size:1.05rem;margin:1.4rem 0 .5rem;padding:0;border:0;}
+.arpc-pub .pubabs{line-height:1.6;}
+.arpc-pub .pubcite{padding:10px 12px;background:var(--ap-stage);border:1px solid var(--ap-rule2);border-radius:2px;font-size:.85rem;user-select:all;}
+.arpc-pub .pubtags{font-size:.85rem;color:var(--ap-ink2);}
+.arpc-pub .pubtags b{color:var(--ap-ink);font-weight:600;}
+.arpc-pub table.pubex{font-size:.82rem;width:100%;border-collapse:collapse;}
+.arpc-pub table.pubex td{padding:5px 8px;border-bottom:1px solid var(--ap-rule2);vertical-align:top;}
+.arpc-pub table.pubex td:first-child{white-space:nowrap;color:var(--ap-mut);}
+.arpc-pub .pubback{font-size:.85rem;margin-top:1.6rem;}
+@media (max-width:620px){.arpc-pub .pubthumb{width:84px;}}
+</style>
+<div class="arpc-pub">
+  <div class="pubhead">
+    {% if thumb %}<div class="pubthumb"><a href="{{ p.urls.html | default: p.urls.pdf }}"><img src="{{ thumb }}" alt="Cover" width="130"></a></div>{% endif %}
+    <div>
+      <p class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</p>
+      <p class="pubby">{{ names }}</p>
+      <div class="pubacts">
+        <a class="pillbtn pubgo" href="{{ p.urls.html | default: p.urls.pdf }}">{% if p.urls.html %}Read online{% else %}Read the PDF{% endif %}</a>
+        {% if p.urls.html %}<a class="pillbtn" href="{{ p.urls.pdf }}">PDF</a>{% endif %}
+        {% if p.urls.md %}<a class="pillbtn" href="{{ p.urls.md }}" type="text/markdown">Plain text</a>{% endif %}
+        {% if p.doi %}<a class="pillbtn" href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <h2>Abstract</h2>
+  <p class="pubabs">{{ p.abstract | strip_html | escape }}</p>
+
+  <h2>Cite this</h2>
+  <p class="pubcite">{{ apa | escape }} ({{ p.volume }}). <i>{{ p.title | escape }}</i> ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}</p>
+
+  {% if p.keywords.size > 0 or p.jel.size > 0 or p.subjects.size > 0 %}
+  <div class="pubtags">
+    {% if p.keywords.size > 0 %}<p><b>Keywords:</b> {{ p.keywords | join: "; " | escape }}</p>{% endif %}
+    {% if p.jel.size > 0 %}<p><b>JEL codes:</b> {{ p.jel | join: ", " }}</p>{% endif %}
+    {% if p.subjects.size > 0 %}<p><b>Subjects:</b> {{ p.subjects | join: "; " | escape }}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if p.exhibits.size > 0 %}
+  <h2>Figures and tables</h2>
+  <table class="pubex">
+    {% for e in p.exhibits %}{% assign key = e.id %}
+    <tr><td>{% if e.type == "table" %}Table{% else %}Figure{% endif %} {{ e.id | split: "-" | last | plus: 0 }}</td><td>{{ e.caption | escape }}</td><td>{% if p.urls[key] %}<a href="{{ p.urls[key] }}">Data (CSV)</a>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <p class="pubback"><a href="{{ '/publications/' | relative_url }}">&larr; All publications</a></p>
+</div>
+{%- else -%}
+<p>This publication is no longer in the library. <a href="{{ '/publications/' | relative_url }}">See all publications</a>.</p>
+{%- endif -%}

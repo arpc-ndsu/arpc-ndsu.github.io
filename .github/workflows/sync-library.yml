@@ -2,10 +2,12 @@
 #
 # Every night, and on demand (Actions > "Sync the publications list" > Run workflow), this copies
 # the library's catalog from the library Worker into _data/library.json, which the publications
-# list (_includes/publication-list.html) renders. If nothing changed, it does nothing. If the
-# catalog changed, it commits the new file and asks GitHub Pages to rebuild the site.
+# list (_includes/publication-list.html) renders, and gives every publication its page file,
+# _publications/<slug>.md (front matter only; _layouts/publication.html draws the page from the
+# catalog). A page file whose publication left the library is removed. If nothing changed, it does
+# nothing; otherwise it commits and asks GitHub Pages to rebuild the site.
 #
-# arpc-publisher's 903_link_io_site.R writes the same file, byte for byte, so the two never fight:
+# arpc-publisher's 903_link_io_site.R writes the same files, byte for byte, so the two never fight:
 # whichever runs first, the other finds nothing to change.
 
 name: Sync the publications list
@@ -16,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write                 # to commit _data/library.json
+  contents: write                 # to commit _data/library.json and _publications/
   pages: write                    # to ask GitHub Pages to rebuild
 
 concurrency:
@@ -37,19 +39,40 @@ jobs:
           jq -e 'type == "array" and length > 0 and all(.[]; has("slug") and has("title") and has("urls"))' \
             "$RUNNER_TEMP/library.json" > /dev/null
 
-      - name: Commit it if it changed
+      - name: Write the catalog and the page files
+        run: |
+          mkdir -p _data _publications
+          cp "$RUNNER_TEMP/library.json" _data/library.json
+          # One page file per publication. Keep in step with io_site_page() in arpc-publisher.
+          jq -r '.[].slug' _data/library.json > "$RUNNER_TEMP/slugs"
+          for f in _publications/arpc-*.md; do
+            [ -e "$f" ] || continue
+            grep -qxF "$(basename "$f" .md)" "$RUNNER_TEMP/slugs" || git rm -q "$f"
+          done
+          jq -c '.[]' _data/library.json | while IFS= read -r e; do
+            slug=$(jq -r '.slug' <<< "$e")
+            jq -r '
+              def short: gsub("\\s+"; " ") | ltrimstr(" ") | rtrimstr(" ")
+                | if length > 300 then (.[0:299] | sub(" [^ ]*$"; "")) + "\u2026" else . end;
+              "---",
+              "slug: \(.slug)",
+              "title: \(.title | gsub("\\s+"; " ") | @json)",
+              "description: \((.abstract // "") | short | @json)",
+              "date: \(.date)",
+              "---"' <<< "$e" > "_publications/$slug.md"
+          done
+
+      - name: Commit if anything changed
         id: commit
         run: |
-          mkdir -p _data
-          if [ -f _data/library.json ] && cmp -s "$RUNNER_TEMP/library.json" _data/library.json; then
-            echo "The publications list is up to date."
+          git add _data/library.json _publications
+          if git diff --cached --quiet; then
+            echo "The publications list and pages are up to date."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          cp "$RUNNER_TEMP/library.json" _data/library.json
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/library.json
           git commit -m "Sync the publications list with the library ($(jq length _data/library.json) publications)"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"

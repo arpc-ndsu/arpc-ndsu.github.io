@@ -19,4 +19,6 @@
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="var(--global-bg-color)"/>
 
+{% if page.collection == "publications" and page.slug %}{% include publication-meta.html %}{% endif %}
+
 <!-- end custom head snippets -->

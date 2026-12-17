@@ -1,0 +1,25 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  A plain list of the site for AI tools (https://llmstxt.org), built from _data/library.json on
+  every site build. Each publication links its plain-text edition first.
+{%- endcomment -%}
+# Agricultural Risk Policy Center (ARPC), North Dakota State University
+
+> {{ site.description }}. ARPC publishes briefs, reports, white papers and working papers on crop insurance, farm programs and agricultural risk policy. Every publication below has a plain-text (Markdown) edition, a PDF and a page with its abstract and citation.
+
+Publications may be used for search and for AI answers that cite them; not for training AI models.
+Cite as shown on each publication's page. The full catalog, with abstracts and every file's address, is at https://library.arpc-ndsu.workers.dev/catalog.json
+
+## Publications
+{% for p in site.data.library %}{% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
+- [{{ p.title }}]({{ p.urls.md | default: p.urls.pdf }}): {{ number }}, {{ p.date | date: "%B %-d, %Y" }}, by {% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}. Page: {{ '/publications/' | append: p.slug | append: '/' | absolute_url }}; PDF: {{ p.urls.pdf }}{% if p.urls.html %}; interactive edition: {{ p.urls.html }}{% endif %}{% if p.doi %}; DOI: https://doi.org/{{ p.doi }}{% endif %}{% endfor %}
+
+## More
+
+- [Software and tools]({{ '/software/' | absolute_url }}): open-source R packages for crop-insurance and farm-policy analysis
+- [Data]({{ '/data/' | absolute_url }}): prepared and synthetic datasets behind the published work
+- [ARPC](https://www.arpc-ndsu.com/): news, team and contact details
