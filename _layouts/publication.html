@@ -88,6 +88,10 @@ nav.pagination{display:none !important;}
 .pubreader .bar a:hover,.pubreader .bar button:hover{background:rgba(255,255,255,.12);border-color:#fff;}
 .pubreader .bar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;}
 .pubreader iframe{flex:1;width:100%;border:0;background:#525659;}
+.pubreader .pages{flex:1;overflow:auto;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.pubreader .pages canvas{display:block;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35);max-width:calc(100% - 24px);}
+.pubreader .pages .msg{color:#fff;font-size:.9rem;margin:2rem 1rem;text-align:center;}
+.pubreader .pages .msg a{color:#FFC82E;}
 body.pubreading{overflow:hidden;}
 .page__date{display:none !important;}
 @media (max-width:620px){.arpc-pub .pubthumb{width:84px;}}
@@ -147,6 +151,7 @@ body.pubreading{overflow:hidden;}
     <a href="{{ p.urls.pdf }}" target="_blank" rel="noopener">Open the PDF on its own</a>
   </div>
   <iframe id="readFrame" title="{{ number }} (PDF)"></iframe>
+  <div class="pages" id="readPages" hidden aria-label="{{ number }} (PDF)"></div>
 </div>
 <script>
 (function () {
@@ -161,8 +166,48 @@ body.pubreading{overflow:hidden;}
   var reader = document.getElementById('pubReader'), frame = document.getElementById('readFrame');
   var pdf = '{{ p.urls.pdf }}';
   var small = window.matchMedia && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+  /* Inside a frame (arpc-ndsu.com), browsers will not show their own PDF viewer, so the pages are drawn here. */
+  var inFrame = document.documentElement.classList.contains('in-frame'), drawn = false;
+  var pagesBox = document.getElementById('readPages');
+  var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  function draw() {
+    if (drawn) return; drawn = true;
+    frame.hidden = true; pagesBox.hidden = false;
+    pagesBox.innerHTML = '<p class="msg">Loading the PDF\u2026</p>';
+    import(PDFJS + 'pdf.min.mjs').then(function (lib) {
+      lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
+      return lib.getDocument({ url: pdf }).promise;
+    }).then(function (doc) {
+      pagesBox.innerHTML = '';
+      var width = Math.min(pagesBox.clientWidth - 24, 1000), ratio = window.devicePixelRatio || 1;
+      var watch = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { watch.unobserve(e.target); paint(e.target); } });
+      }, { root: pagesBox, rootMargin: '800px 0px' }) : null;
+      function paint(c) {
+        doc.getPage(+c.dataset.n).then(function (pg) {
+          var v = pg.getViewport({ scale: width / pg.getViewport({ scale: 1 }).width * ratio });
+          c.width = v.width; c.height = v.height;
+          pg.render({ canvasContext: c.getContext('2d'), viewport: v });
+        });
+      }
+      for (var n = 1; n <= doc.numPages; n++) {
+        var c = document.createElement('canvas');
+        c.dataset.n = n; c.style.width = width + 'px'; c.style.height = Math.round(width * 11 / 8.5) + 'px';
+        c.setAttribute('aria-label', 'Page ' + n + ' of ' + doc.numPages);
+        pagesBox.appendChild(c);
+        if (watch) watch.observe(c); else paint(c);
+      }
+      [].forEach.call(pagesBox.querySelectorAll('canvas'), function (c) {
+        var o = new MutationObserver(function () { if (c.width) { c.style.height = ''; o.disconnect(); } });
+        o.observe(c, { attributes: true, attributeFilter: ['width'] });
+      });
+    }).catch(function () {
+      pagesBox.innerHTML = '<p class="msg">The PDF could not be shown here. <a href="' + pdf + '" target="_blank" rel="noopener">Open the PDF on its own</a>.</p>';
+    });
+  }
   function open(push) {
-    if (!frame.src) frame.src = pdf;
+    if (inFrame) draw();
+    else if (!frame.src) frame.src = pdf;
     reader.hidden = false; document.body.classList.add('pubreading');
     if (push) try { history.pushState({ read: 1 }, '', '#read'); } catch (x) {}
     document.getElementById('readClose').focus();
