@@ -3,12 +3,12 @@
 The open-research home of the [Agricultural Risk Policy Center](https://www.arpc-ndsu.com/)
 at North Dakota State University: publications, software and data.
 
-Live at **https://arpc-ndsu.github.io/**
+Live at **https://library.arpc-ndsu.com/** (formerly arpc-ndsu.github.io, which now redirects there)
 
 ## Why this repository is named what it is
 
 GitHub serves a repository called `<owner>.github.io` from the **domain root**.
-That is the only reason `https://arpc-ndsu.github.io/publications/` works. In a
+That is the only reason `https://library.arpc-ndsu.com/publications/` works. In a
 repository with any other name the same files would serve one level down, at
 `/arpc-ndsu/publications/`, and every absolute link in the site would be wrong.
 Do not rename it.

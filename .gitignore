@@ -13,3 +13,6 @@
 /.bundle/
 .DS_Store
 .Rproj.user
+
+# files set aside to delete by hand
+_to_delete/

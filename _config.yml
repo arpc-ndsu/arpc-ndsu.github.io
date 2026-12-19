@@ -17,7 +17,7 @@ title                    : "Agricultural Risk Policy Center"
 title_separator          : "-"
 name                     : &name "Agricultural Risk Policy Center at NDSU"
 description              : &description "Objective, evidence-based research on agricultural risk management and the U.S. farm safety net"
-url                      : https://arpc-ndsu.github.io
+url                      : https://library.arpc-ndsu.com
 baseurl                  : ""
 repository               : "arpc-ndsu/arpc-ndsu.github.io"
 
