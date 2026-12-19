@@ -37,8 +37,6 @@
 .arpc-pubs .pubfind:focus{outline:none;border-color:var(--ap-etch);}
 .arpc-pubs .pubtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
 .arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0;}
-.arpc-pubs .pubper{font-size:12.5px;color:var(--ap-mut);}
-.arpc-pubs .pubper select{font:12.5px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:3px 8px;background:var(--ap-card);color:var(--ap-ink2);margin:0 4px;}
 .arpc-pubs .pubpager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 4px;}
 .arpc-pubs .pubpager button{font:12.5px var(--ap-sans);min-width:34px;padding:6px 10px;border:1px solid var(--ap-rule);border-radius:3px;background:var(--ap-card);color:var(--ap-ink2);cursor:pointer;}
 .arpc-pubs .pubpager button:hover{border-color:var(--ap-etch);color:var(--ap-ink);}
@@ -97,7 +95,6 @@
   </div>
   <div class="pubtop">
     <p class="pubcount" id="pubCount">{{ pubs | size }} publications</p>
-    <label class="pubper" hidden>Show<select id="pubPer" aria-label="Publications per page"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select>per page</label>
   </div>
 
   <div class="publist" id="pubCards">
@@ -136,10 +133,9 @@
   var none = document.getElementById('pubNone');
   var sels = [].slice.call(root.querySelectorAll('.pubsel'));
   var reset = document.getElementById('pubReset');
-  var perSel = document.getElementById('pubPer');
+  var PER = 10; /* publications per page */
   var pager = document.getElementById('pubPager');
   var page = 1;
-  perSel.parentNode.hidden = false;
   function match(c, k, v) {
     if (!v) return true;
     if (k === 'author') return c.dataset.authors.indexOf(' ' + v + ' ') > -1;
@@ -165,7 +161,6 @@
      /publications/?topic=risk-and-uncertainty&author=tsiboe-f&year=2026&type=ARPC+Report&q=sco */
   var params = new URLSearchParams(location.search);
   if (params.get('q')) find.value = params.get('q');
-  if ([].some.call(perSel.options, function (o) { return o.value === params.get('per'); })) perSel.value = params.get('per');
   page = Math.max(1, parseInt(params.get('page'), 10) || 1);
   sels.forEach(function (sel) {
     var v = params.get(sel.dataset.k);
@@ -175,7 +170,6 @@
     var q = new URLSearchParams();
     sels.forEach(function (sel) { if (sel.value) q.set(sel.dataset.k, sel.value); });
     if (find.value.trim()) q.set('q', find.value.trim());
-    if (perSel.value !== '10') q.set('per', perSel.value);
     if (page > 1) q.set('page', page);
     var s = q.toString();
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
@@ -209,7 +203,7 @@
       return sels.every(function (sel) { return match(c, sel.dataset.k, sel.value); }) &&
              (!s || c.dataset.hay.indexOf(s) > -1);
     });
-    var n = hits.length, per = parseInt(perSel.value, 10) || 10;
+    var n = hits.length, per = PER;
     var pages = Math.max(1, Math.ceil(n / per));
     if (page > pages) page = pages;
     var from = (page - 1) * per, to = Math.min(n, from + per);
@@ -241,7 +235,6 @@
   });
   find.addEventListener('input', refilter);
   sels.forEach(function (sel) { sel.addEventListener('change', refilter); });
-  perSel.addEventListener('change', refilter);
   apply();
 
   /* A publication opens in this tab. Remember where the reader was in the list (filters, page and
