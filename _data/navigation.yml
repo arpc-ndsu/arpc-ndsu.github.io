@@ -1,6 +1,8 @@
 main:
   - title: "Publications"
     url: /publications/
+  - title: "Dashboards"
+    url: /dashboards/
   - title: "Software and Tools"
     url: /software/
   - title: "Data"

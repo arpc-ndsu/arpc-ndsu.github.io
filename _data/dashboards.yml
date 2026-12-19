@@ -1,0 +1,4 @@
+# One entry per dashboard. `name`, `description`, `url` (where it opens), and any of repo / docs.
+- name: "NDSU Agricultural Trade Monitor"
+  description: "The latest Monitor issue and the trade data behind it: trade disruptions, tariffs, China's purchases of U.S. farm goods, fertilizer markets and U.S. agricultural exports. Updated with each issue."
+  url: "/ag-trade-monitor/"

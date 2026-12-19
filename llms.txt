@@ -19,8 +19,13 @@ Cite as shown on each publication's page. The full catalog, with abstracts and e
 - [{{ p.title }}]({{ p.urls.md | default: p.urls.pdf }}): {{ number }}, {{ p.date | date: "%B %-d, %Y" }}, by {% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}. Page: {{ '/publications/' | append: p.slug | append: '/' | absolute_url }}; PDF: {{ p.urls.pdf }}{% if p.urls.html %}; interactive edition: {{ p.urls.html }}{% endif %}{% if p.doi %}; DOI: https://doi.org/{{ p.doi }}{% endif %}{% if p.urls.data %}; all exhibit data (ZIP): {{ p.urls.data }}{% endif %}{% for e in p.exhibits %}{% assign key = e.id %}{% if p.urls[key] %}
   - {% if e.type == "table" %}Table{% else %}Figure{% endif %} {{ e.id | split: "-" | last | plus: 0 }} data (CSV): {{ p.urls[key] }} ({{ e.caption }}){% endif %}{% endfor %}{% endfor %}
 
+## Dashboards
+{% for d in site.data.dashboards %}
+- [{{ d.name }}]({{ d.url | absolute_url }}): {{ d.description }}{% endfor %}
+
 ## More
 
+- [Dashboards]({{ '/dashboards/' | absolute_url }}): the centre's interactive dashboards
 - [Software and tools]({{ '/software/' | absolute_url }}): open-source R packages for crop-insurance and farm-policy analysis
 - [Data]({{ '/data/' | absolute_url }}): prepared and synthetic datasets behind the published work
 - [ARPC](https://www.arpc-ndsu.com/): news, team and contact details

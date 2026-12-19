@@ -15,9 +15,10 @@
 {% if include.items %}
   {% for it in include.items %}
 <div class="res-item">
-  <div class="n">{{ it.name }}</div>
+  <div class="n">{% if it.url %}<a href="{{ it.url | relative_url }}">{{ it.name }}</a>{% else %}{{ it.name }}{% endif %}</div>
   {% if it.description %}<div class="d">{{ it.description }}</div>{% endif %}
   <div class="res-links">
+    {% if it.url %}<a href="{{ it.url | relative_url }}"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Open the dashboard</a>{% endif %}
     {% if it.repo %}<a href="{{ it.repo }}"><i class="fab fa-github" aria-hidden="true"></i> Source</a>{% endif %}
     {% if it.docs %}<a href="{{ it.docs }}"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</a>{% endif %}
     {% if it.download %}<a href="{{ it.download }}"><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>{% endif %}
