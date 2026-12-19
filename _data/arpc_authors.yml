@@ -1,0 +1,19 @@
+# ARPC team members who have publications in the library (https://www.arpc-ndsu.com/team).
+# Used by the publications list (the "ARPC authors" filter) and each publication's page
+# ("More by these authors", the links on team members' names). A publication's author
+# matches on surname plus first initial. Add a new team member here when they publish.
+- {family: Arita, given: Shawn}
+- {family: Attah, given: Festus}
+- {family: Chakravorty, given: Rwit}
+- {family: Childress, given: Geoffrey}
+- {family: Gammans, given: Matthew}
+- {family: Ghorbani, given: Khashi}
+- {family: Jore, given: Kyle}
+- {family: Keeler, given: James}
+- {family: Keller, given: Andrew}
+- {family: Kim, given: Jiyeon}
+- {family: Steinbach, given: Sandro}
+- {family: Tsiboe, given: Francis}
+- {family: Turner, given: Dylan}
+- {family: Wang, given: Ming}
+- {family: Zhang, given: Yifei}

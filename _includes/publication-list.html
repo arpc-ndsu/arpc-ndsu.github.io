@@ -1,6 +1,7 @@
 {% comment %}
   The publication list, styled after the Publications tab of the ARPC explorers
-  (arpcFCIPcoverage's explorer): dropdown filters for type, year and ARPC author, and one card per
+  (arpcFCIPcoverage's explorer): dropdown filters for topic, type, year and ARPC author (kept in the page address, so a
+  filtered list can be linked), and one card per
   publication with its cover, number and date, full title and authors. The whole card links to
   the publication's own page (/publications/<slug>/), which has the abstract, citation and the
   read, PDF, plain-text and DOI links. The search also looks in abstracts and keywords.
@@ -50,17 +51,25 @@
 .arpc-pubs .pubcard:hover h2 a{color:var(--ap-etch);text-decoration:underline;}
 .arpc-pubs .pubby{font-size:12.5px;line-height:1.4;color:var(--ap-ink2);margin:0;}
 .arpc-pubs .mut{color:var(--ap-mut);font-style:italic;}
+@media (min-width:925px){#main .archive{width:100% !important;margin-left:0 !important;padding-left:0 !important;padding-right:0 !important;float:none !important;}}
+.page__footer{position:static !important;}
+.arpc-pubs .publist{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));}
 @media (max-width:620px){.arpc-pubs .pubcard{gap:12px;padding:14px;}.arpc-pubs .pubthumb{width:76px;}}
 </style>
 
-{% comment %} ARPC authors offered in the author filter: the team at https://www.arpc-ndsu.com/team who have
-  publications in the library, as Family|Given. A card matches on surname plus first initial. {% endcomment %}
-{% assign arpc_authors = "Arita|Shawn;Attah|Festus;Chakravorty|Rwit;Childress|Geoffrey;Gammans|Matthew;Ghorbani|Khashi;Jore|Kyle;Keeler|James;Keller|Andrew;Kim|Jiyeon;Steinbach|Sandro;Tsiboe|Francis;Turner|Dylan;Wang|Ming;Zhang|Yifei" | split: ";" %}
+{% assign arpc_authors = site.data.arpc_authors %}
+{% assign topics = "" | split: "" %}
+{% for p in pubs %}{% assign ps = p.subjects | join: "|" | split: "|" %}{% assign topics = topics | concat: ps %}{% endfor %}
+{% assign topics = topics | uniq | sort %}
 {% assign years = pubs | map: "volume" | uniq | sort | reverse %}
 <div class="arpc-pubs">
   <div class="pubchips" id="pubChips">
     <div class="chiprow"><span class="lb">Find</span><input class="pubfind" id="pubFind" type="search" placeholder="Title, author or keyword" aria-label="Search publications"></div>
     <div class="chiprow"><span class="lb">Filter</span>
+      <select class="pubsel" id="pubTopic" data-k="topic" aria-label="Topic">
+        <option value="">All topics</option>
+        {% for t in topics %}{% assign tt = t | strip %}{% if tt != "" %}<option value="{{ tt | slugify }}">{{ tt }}</option>{% endif %}{% endfor %}
+      </select>
       <select class="pubsel" id="pubType" data-k="type" aria-label="Type">
         <option value="">All types</option>
         {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
@@ -71,7 +80,7 @@
       </select>
       <select class="pubsel" id="pubAuthor" data-k="author" aria-label="ARPC author">
         <option value="">All ARPC authors</option>
-        {% for a in arpc_authors %}{% assign f = a | split: "|" %}<option value="{{ f[0] | downcase }}-{{ f[1] | slice: 0 | downcase }}">{{ f[0] }}, {{ f[1] }}</option>{% endfor %}
+        {% for a in arpc_authors %}<option value="{{ a.family | downcase }}-{{ a.given | slice: 0 | downcase }}">{{ a.family }}, {{ a.given }}</option>{% endfor %}
       </select>
       <button class="pubreset" type="button" id="pubReset" hidden>Clear</button>
     </div>
@@ -83,7 +92,8 @@
     {% capture byline %}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% if forloop.first %}{{ a.family }}, {{ init }}{% else %}{% if forloop.last %}, and {{ init }} {{ a.family }}{% else %}, {{ init }} {{ a.family }}{% endif %}{% endif %}{% endfor %}{% endcapture %}
     {% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
     {% assign initials = p.series | remove_first: "ARPC " | split: " " %}
-    <article class="pubcard" data-type="{{ p.series }}" data-year="{{ p.volume }}" data-authors=" {% for a in p.authors %}{{ a.family | downcase }}-{{ a.given | slice: 0 | downcase }} {% endfor %}"
+    {% assign ps = p.subjects | join: "|" | split: "|" %}
+    <article class="pubcard" data-topics="|{% for t in ps %}{{ t | strip | slugify }}|{% endfor %}" data-type="{{ p.series }}" data-year="{{ p.volume }}" data-authors=" {% for a in p.authors %}{{ a.family | downcase }}-{{ a.given | slice: 0 | downcase }} {% endfor %}"
        data-hay="{{ p.title | downcase | escape }} {{ byline | downcase | escape }} {{ p.keywords | join: ' ' | downcase | escape }} {{ p.abstract | strip_html | downcase | escape }} {{ number | downcase }} {{ p.volume }}-{{ p.issue }}">
       {% assign thumb = p.urls.cover | default: p.urls.preview %}
       <div class="pubthumb">{% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" decoding="async">{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
@@ -115,6 +125,7 @@
   function match(c, k, v) {
     if (!v) return true;
     if (k === 'author') return c.dataset.authors.indexOf(' ' + v + ' ') > -1;
+    if (k === 'topic') return c.dataset.topics.indexOf('|' + v + '|') > -1;
     return c.dataset[k] === v;
   }
   /* Add how many publications each choice has, and drop authors with none. */
@@ -122,9 +133,31 @@
     [].slice.call(sel.options).forEach(function (o) {
       if (!o.value) return;
       var n = cards.filter(function (c) { return match(c, sel.dataset.k, o.value); }).length;
-      if (!n) o.remove(); else o.textContent += ' (' + n + ')';
+      if (!n) o.remove(); else { o.textContent += ' (' + n + ')'; o.dataset.n = n; }
     });
   });
+  /* Topics: largest first. */
+  (function () {
+    var t = document.getElementById('pubTopic');
+    var opts = [].slice.call(t.options, 1).sort(function (a, b) { return b.dataset.n - a.dataset.n; });
+    opts.forEach(function (o) { t.appendChild(o); });
+  })();
+
+  /* Filters live in the address, so a link can open the list already filtered:
+     /publications/?topic=risk-and-uncertainty&author=tsiboe-f&year=2026&type=ARPC+Report&q=sco */
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) find.value = params.get('q');
+  sels.forEach(function (sel) {
+    var v = params.get(sel.dataset.k);
+    if (v && [].some.call(sel.options, function (o) { return o.value === v; })) sel.value = v;
+  });
+  function remember() {
+    var q = new URLSearchParams();
+    sels.forEach(function (sel) { if (sel.value) q.set(sel.dataset.k, sel.value); });
+    if (find.value.trim()) q.set('q', find.value.trim());
+    var s = q.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
+  }
 
   function apply() {
     var s = find.value.trim().toLowerCase(), n = 0;
@@ -138,6 +171,7 @@
     reset.hidden = !(s || sels.some(function (sel) { return sel.value; }));
     count.textContent = n + (n === 1 ? ' publication' : ' publications');
     none.hidden = n > 0;
+    remember();
   }
 
   root.addEventListener('click', function (e) {
@@ -147,6 +181,7 @@
     }
   });
   find.addEventListener('input', apply);
+  if (location.search) apply();
   sels.forEach(function (sel) { sel.addEventListener('change', apply); });
 })();
 </script>

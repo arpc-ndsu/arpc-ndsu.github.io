@@ -13,7 +13,23 @@ layout: single
 {%- assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue -%}
 {%- assign thumb = p.urls.cover | default: p.urls.preview -%}
 {%- capture apa -%}{% for a in p.authors %}{% assign init = a.given | slice: 0 | append: "." %}{% unless forloop.first %}{% if forloop.last %}, & {% else %}, {% endif %}{% endunless %}{{ a.family }}, {{ init }}{% endfor %}{%- endcapture -%}
-{%- capture names -%}{% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}{%- endcapture -%}
+{%- capture arpckeys -%}|{% for a in site.data.arpc_authors %}{{ a.family | downcase }}-{{ a.given | slice: 0 | downcase }}|{% endfor %}{%- endcapture -%}
+{%- capture mykeys -%}|{% for a in p.authors %}{% assign i0 = a.given | slice: 0 | downcase %}{% assign k = a.family | downcase | append: "-" | append: i0 %}{% assign kk = k | prepend: "|" | append: "|" %}{% if arpckeys contains kk %}{{ k }}|{% endif %}{% endfor %}{%- endcapture -%}
+{%- capture names -%}{% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{% assign i0 = a.given | slice: 0 | downcase %}{% assign k = a.family | downcase | append: "-" | append: i0 %}{% assign kk = k | prepend: "|" | append: "|" %}{% if arpckeys contains kk %}<a href="{{ '/publications/' | relative_url }}?author={{ k }}" title="All ARPC publications by {{ a.given }} {{ a.family }}">{{ a.given }} {{ a.family }}</a>{% else %}{{ a.given }} {{ a.family }}{% endif %}{% endfor %}{%- endcapture -%}
+{%- assign subjects = p.subjects | join: "|" | split: "|" -%}
+{%- assign keywords = p.keywords | join: "|" | split: "|" -%}
+{%- assign jel = p.jel | join: "|" | split: "|" -%}
+{%- assign nd = 0 -%}{%- for e in p.exhibits -%}{%- assign key = e.id -%}{%- if p.urls[key] -%}{%- assign nd = nd | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} The same series, newest first: the publication before (older) and after (newer) this one. {%- endcomment -%}
+{%- assign series = site.data.library | where: "series", p.series -%}
+{%- assign i = -1 -%}{%- for q in series -%}{%- if q.slug == p.slug -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign newer = nil -%}{%- if i > 0 -%}{%- assign j = i | minus: 1 -%}{%- assign newer = series[j] -%}{%- endif -%}
+{%- assign j = i | plus: 1 -%}{%- assign older = series[j] -%}
+{%- comment -%} Others sharing the most ARPC authors, newest first among equals (3 at most). {%- endcomment -%}
+{%- assign scored = "" | split: "" -%}
+{%- for q in site.data.library -%}{%- if q.slug != p.slug and q.slug != newer.slug and q.slug != older.slug -%}{%- assign n = 0 -%}{%- for a in q.authors -%}{%- assign i0 = a.given | slice: 0 | downcase -%}{%- assign kk = a.family | downcase | append: "-" | append: i0 | prepend: "|" | append: "|" -%}{%- if mykeys contains kk -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if n > 0 -%}{%- assign rank = 8999 | minus: forloop.index -%}{%- capture e -%}{{ n }}|{{ rank }}|{{ q.slug }}{%- endcapture -%}{%- assign scored = scored | push: e -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- assign scored = scored | sort | reverse -%}
+{%- assign firstkey = mykeys | remove_first: "|" | split: "|" | first -%}
 <style>
 .arpc-pub{--ap-paper:#F1F2EE;--ap-stage:#FAFAF8;--ap-card:#FFFFFF;--ap-ink:#14171A;--ap-ink2:#4B5257;--ap-mut:#868D94;--ap-rule:#DEDFD9;--ap-rule2:#EBECE6;--ap-etch:#1B3A2F;--ap-etch-soft:rgba(27,58,47,.22);--ap-accent:#FFC82E;--ap-dark:#064B3B;color:var(--ap-ink);}
 .arpc-pub .pubhead{display:flex;gap:18px;align-items:flex-start;margin:0 0 1rem;}
@@ -35,39 +51,55 @@ layout: single
 .arpc-pub table.pubex td{padding:5px 8px;border-bottom:1px solid var(--ap-rule2);vertical-align:top;}
 .arpc-pub table.pubex td:first-child{white-space:nowrap;color:var(--ap-mut);}
 .arpc-pub .pubback{font-size:.85rem;margin-top:1.6rem;}
-@media (max-width:620px){.arpc-pub .pubthumb{width:84px;}}
+@media (min-width:925px){#main .page{width:100% !important;margin-left:0 !important;padding-left:0 !important;padding-right:0 !important;float:none !important;}}
+.page__footer{position:static !important;}
+.arpc-pub .pubby a{color:inherit;text-decoration:underline;text-decoration-color:var(--ap-etch-soft);}
+.arpc-pub .pubby a:hover{color:var(--ap-etch);}
+.arpc-pub .pillbtn small{font-weight:400;opacity:.75;margin-left:6px;}
+.arpc-pub .pubcite{margin:16px 0 0;}
+.arpc-pub .pubcite .lb{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ap-mut);margin-bottom:3px;user-select:none;}
+.arpc-pub .pubcite button{font:inherit;font-size:.8rem;background:none;border:0;padding:0;margin-left:8px;color:var(--ap-etch);text-decoration:underline;cursor:pointer;user-select:none;}
+.arpc-pub .pubnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;}
+.arpc-pub .pubnext a{display:block;border:1px solid var(--ap-rule);border-radius:3px;padding:10px 12px;color:inherit;text-decoration:none;}
+.arpc-pub .pubnext a:hover{border-color:var(--ap-etch);}
+.arpc-pub .pubnext .k{display:block;font-size:.72rem;color:var(--ap-mut);margin-bottom:2px;}
+.arpc-pub .pubnext .t{font-weight:600;font-size:.9rem;line-height:1.35;}
+.arpc-pub .pubmore{list-style:none;margin:0;padding:0;}
+.arpc-pub .pubmore li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--ap-rule2);font-size:.9rem;line-height:1.35;}
+.arpc-pub .pubmore .m{flex:none;width:9.5em;font-size:.75rem;color:var(--ap-mut);padding-top:2px;}
+.arpc-pub .pubmore a{color:inherit;}
+.arpc-pub .publinks{font-size:.85rem;margin:10px 0 0;}
+@media (max-width:620px){.arpc-pub .pubthumb{width:84px;}.arpc-pub .pubmore .m{width:7em;}}
 </style>
 <div class="arpc-pub">
   <div class="pubhead">
-    {% if thumb %}<div class="pubthumb"><a href="{{ p.urls.html | default: p.urls.pdf }}"><img src="{{ thumb }}" alt="Cover" width="130"></a></div>{% endif %}
+    {% if thumb %}<div class="pubthumb"><a href="{{ p.urls.pdf }}"><img src="{{ thumb }}" alt="Cover" width="130"></a></div>{% endif %}
     <div>
       <p class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</p>
       <p class="pubby">{{ names }}</p>
       <div class="pubacts">
-        <a class="pillbtn pubgo" href="{{ p.urls.html | default: p.urls.pdf }}">{% if p.urls.html %}Read online{% else %}Read the PDF{% endif %}</a>
-        {% if p.urls.html %}<a class="pillbtn" href="{{ p.urls.pdf }}">PDF</a>{% endif %}
+        <a class="pillbtn pubgo" href="{{ p.urls.pdf }}">PDF{% if p.bytes.pdf %}<small>{% if p.bytes.pdf < 1000000 %}{{ p.bytes.pdf | divided_by: 1000 }} KB{% else %}{{ p.bytes.pdf | divided_by: 100000.0 | round | divided_by: 10.0 }} MB{% endif %}</small>{% endif %}</a>
         {% if p.urls.md %}<a class="pillbtn" href="{{ p.urls.md }}" type="text/markdown">Plain text</a>{% endif %}
-        {% if p.doi %}<a class="pillbtn" href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
+        {% if nd > 0 %}<a class="pillbtn" href="#figures-and-tables">Data<small>{{ nd }} {% if nd == 1 %}file{% else %}files{% endif %}</small></a>{% endif %}
       </div>
     </div>
   </div>
 
+  <p class="pubcite"><span class="lb">Cite this</span><span id="citeText">{{ apa | escape }} ({{ p.volume }}). <i>{{ p.title | escape }}</i> ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}</span><button type="button" id="citeCopy">Copy</button></p>
+
   <h2>Abstract</h2>
   <p class="pubabs">{{ p.abstract | strip_html | escape }}</p>
 
-  <h2>Cite this</h2>
-  <p class="pubcite">{{ apa | escape }} ({{ p.volume }}). <i>{{ p.title | escape }}</i> ({{ number }}). Agricultural Risk Policy Center, North Dakota State University.{% if p.doi %} https://doi.org/{{ p.doi }}{% endif %}</p>
-
-  {% if p.keywords.size > 0 or p.jel.size > 0 or p.subjects.size > 0 %}
+  {% if keywords.size > 0 or jel.size > 0 or subjects.size > 0 %}
   <div class="pubtags">
-    {% if p.keywords.size > 0 %}<p><b>Keywords:</b> {{ p.keywords | join: "; " | escape }}</p>{% endif %}
-    {% if p.jel.size > 0 %}<p><b>JEL codes:</b> {{ p.jel | join: ", " }}</p>{% endif %}
-    {% if p.subjects.size > 0 %}<p><b>Subjects:</b> {{ p.subjects | join: "; " | escape }}</p>{% endif %}
+    {% if keywords.size > 0 %}<p><b>Keywords:</b> {{ keywords | join: "; " | escape }}</p>{% endif %}
+    {% if jel.size > 0 %}<p><b>JEL codes:</b> {{ jel | join: ", " }}</p>{% endif %}
+    {% if subjects.size > 0 %}<p><b>Topics:</b> {% for t in subjects %}<a href="{{ '/publications/' | relative_url }}?topic={{ t | strip | slugify }}">{{ t | strip | escape }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}</p>{% endif %}
   </div>
   {% endif %}
 
   {% if p.exhibits.size > 0 %}
-  <h2>Figures and tables</h2>
+  <h2 id="figures-and-tables">Figures and tables</h2>
   <table class="pubex">
     {% for e in p.exhibits %}{% assign key = e.id %}
     <tr><td>{% if e.type == "table" %}Table{% else %}Figure{% endif %} {{ e.id | split: "-" | last | plus: 0 }}</td><td>{{ e.caption | escape }}</td><td>{% if p.urls[key] %}<a href="{{ p.urls[key] }}">Data (CSV)</a>{% endif %}</td></tr>
@@ -75,8 +107,42 @@ layout: single
   </table>
   {% endif %}
 
-  <p class="pubback"><a href="{{ '/publications/' | relative_url }}">&larr; All publications</a></p>
+  {% if newer or older %}
+  <h2>In the {{ p.series }} series</h2>
+  <div class="pubnext">
+    {% if older %}<a href="{{ '/publications/' | append: older.slug | append: '/' | relative_url }}"><span class="k">&larr; Previous · {{ older.series | remove_first: "ARPC " }} {{ older.volume }}–{{ older.issue }}</span><span class="t">{{ older.title }}</span></a>{% endif %}
+    {% if newer %}<a href="{{ '/publications/' | append: newer.slug | append: '/' | relative_url }}"><span class="k">Next · {{ newer.series | remove_first: "ARPC " }} {{ newer.volume }}–{{ newer.issue }} &rarr;</span><span class="t">{{ newer.title }}</span></a>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if scored.size > 0 %}
+  <h2>More by these authors</h2>
+  <ul class="pubmore">
+    {% for e in scored limit: 3 %}{% assign slug = e | split: "|" | last %}{% assign q = site.data.library | where: "slug", slug | first %}
+    <li><span class="m">{{ q.series | remove_first: "ARPC " }} {{ q.volume }}–{{ q.issue }}</span><a href="{{ '/publications/' | append: q.slug | append: '/' | relative_url }}">{{ q.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <p class="publinks">{% if subjects.size > 0 %}{% assign t0 = subjects | first | strip %}<a href="{{ '/publications/' | relative_url }}?topic={{ t0 | slugify }}">All on {{ t0 | escape }}</a> · {% endif %}{% if firstkey %}<a href="{{ '/publications/' | relative_url }}?author={{ firstkey }}">All by {% for a in site.data.arpc_authors %}{% assign i0 = a.given | slice: 0 | downcase %}{% assign k = a.family | downcase | append: "-" | append: i0 %}{% if k == firstkey %}{{ a.given }} {{ a.family }}{% endif %}{% endfor %}</a> · {% endif %}<a href="{{ '/publications/' | relative_url }}">All publications</a></p>
 </div>
+<script>
+(function () {
+  var b = document.getElementById('citeCopy'), t = document.getElementById('citeText');
+  if (!b || !t) return;
+  b.addEventListener('click', function () {
+    var text = t.textContent;
+    var done = function (ok) { b.textContent = ok ? 'Copied' : 'Select the text and copy it'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(t);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+    }
+  });
+})();
+</script>
 {%- else -%}
 <p>This publication is no longer in the library. <a href="{{ '/publications/' | relative_url }}">See all publications</a>.</p>
 {%- endif -%}
