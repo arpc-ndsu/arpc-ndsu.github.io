@@ -149,11 +149,10 @@ body.pubreading{overflow:hidden;}
 </div>
 <div class="pubreader" id="pubReader" hidden role="dialog" aria-label="Read {{ number }}">
   <div class="bar">
-    <button type="button" id="readClose">← Back to the publication</button>
-    <a id="readList" href="{{ '/publications/' | relative_url }}">Back to publications</a>
+    <a id="readList" href="{{ '/publications/' | relative_url }}">← Back to publications</a>
     <span class="t">{{ number }}: {{ p.title | escape }}</span>
     <span class="zoom" id="readZoom" hidden><button type="button" data-z="out" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="page">Fit page</button><button type="button" data-z="width">Fit width</button></span>
-    <a href="{{ p.urls.pdf }}" target="_blank" rel="noopener">Open the PDF on its own</a>
+    <a id="readSave" href="{{ p.urls.pdf }}" download="{{ p.slug }}.pdf">Download PDF</a>
   </div>
   <iframe id="readFrame" title="{{ number }} (PDF)"></iframe>
   <div class="pages" id="readPages" hidden aria-label="{{ number }} (PDF)"></div>
@@ -232,7 +231,7 @@ body.pubreading{overflow:hidden;}
       layout(); pagesBox.scrollTop = 0;
     }).catch(function () {
       zoomBox.hidden = true;
-      pagesBox.innerHTML = '<p class="msg">The PDF could not be shown here. <a href="' + pdf + '" target="_blank" rel="noopener">Open the PDF on its own</a>.</p>';
+      pagesBox.innerHTML = '<p class="msg">The PDF could not be shown here. <a href="' + pdf + '" download>Download the PDF</a>.</p>';
     });
   }
   function open(push) {
@@ -240,7 +239,7 @@ body.pubreading{overflow:hidden;}
     else if (!frame.src) frame.src = pdf;
     reader.hidden = false; document.body.classList.add('pubreading');
     if (push) try { history.pushState({ read: 1 }, '', '#read'); } catch (x) {}
-    document.getElementById('readClose').focus();
+    document.getElementById('readList').focus();
   }
   function shut() { reader.hidden = true; document.body.classList.remove('pubreading'); }
   [].forEach.call(document.querySelectorAll('[data-read]'), function (a) {
@@ -249,10 +248,24 @@ body.pubreading{overflow:hidden;}
       e.preventDefault(); open(true);
     });
   });
-  document.getElementById('readClose').addEventListener('click', function () {
-    if (location.hash === '#read') history.back(); else shut();
+  /* Esc closes the reader, back to the publication. */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !reader.hidden) { if (location.hash === '#read') history.back(); else shut(); }
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !reader.hidden) document.getElementById('readClose').click(); });
+  /* Download, not open: the PDF is on another address (the library), where browsers ignore "download",
+     so it is fetched and saved from here; if that fails, the link opens the PDF. */
+  document.getElementById('readSave').addEventListener('click', function (e) {
+    if (!window.fetch || !window.URL || !URL.createObjectURL) return;
+    e.preventDefault();
+    var a = this, label = a.textContent;
+    a.textContent = 'Downloading\u2026';
+    fetch(pdf).then(function (r) { if (!r.ok) throw r.status; return r.blob(); }).then(function (b) {
+      var u = URL.createObjectURL(b), t = document.createElement('a');
+      t.href = u; t.download = a.getAttribute('download'); document.body.appendChild(t); t.click(); t.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 30000);
+      a.textContent = label;
+    }).catch(function () { a.textContent = label; window.open(pdf, '_blank', 'noopener'); });
+  });
   window.addEventListener('popstate', function () { if (location.hash === '#read') open(false); else shut(); });
   if (location.hash === '#read' && !small) open(false);
 })();
