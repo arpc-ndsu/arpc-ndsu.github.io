@@ -47,8 +47,8 @@
       "pdf": "2026/arpc-brief-2026-27/arpc-brief-2026-27.pdf",
       "cover": "2026/arpc-brief-2026-27/arpc-brief-2026-27-cover.jpg",
       "md": "2026/arpc-brief-2026-27/arpc-brief-2026-27.md",
-      "tab-01": "2026/arpc-brief-2026-27/arpc-brief-2026-27-tab-01.csv",
-      "data": "2026/arpc-brief-2026-27/arpc-brief-2026-27-data.zip"
+      "data": "2026/arpc-brief-2026-27/arpc-brief-2026-27-data.zip",
+      "tab-01": "2026/arpc-brief-2026-27/arpc-brief-2026-27-tab-01.csv"
     },
     "exhibits": [
       {
@@ -71,15 +71,15 @@
       "pdf": 832177,
       "cover": 33626,
       "md": 26256,
-      "tab-01": 2327,
-      "data": 1043
+      "data": 1046,
+      "tab-01": 2327
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-27/arpc-brief-2026-27-tab-01.csv"
     }
   },
   {
@@ -92,11 +92,11 @@
     "authors": [
       {
         "family": "Tsiboe",
-        "given": "F."
+        "given": "Francis"
       },
       {
         "family": "Arita",
-        "given": "S."
+        "given": "Shawn"
       }
     ],
     "author_initials": [
@@ -129,11 +129,11 @@
       "html": "2026/arpc-brief-2026-25/index.html",
       "cover": "2026/arpc-brief-2026-25/arpc-brief-2026-25-cover.jpg",
       "md": "2026/arpc-brief-2026-25/arpc-brief-2026-25.md",
+      "data": "2026/arpc-brief-2026-25/arpc-brief-2026-25-data.zip",
       "fig-01": "2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-01.csv",
       "fig-02": "2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-02.csv",
       "fig-03": "2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-03.csv",
-      "fig-04": "2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-04.csv",
-      "data": "2026/arpc-brief-2026-25/arpc-brief-2026-25-data.zip"
+      "fig-04": "2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-04.csv"
     },
     "exhibits": [
       {
@@ -166,28 +166,29 @@
       }
     ],
     "source_folder": "2026-12-01 ARPC Brief 2026-25 (FT SA)",
+    "locked": "authors",
     "path": "2026/arpc-brief-2026-25",
     "bytes": {
       "pdf": 5908542,
       "html": 825985,
       "cover": 31384,
       "md": 20965,
+      "data": 205882,
       "fig-01": 175010,
       "fig-02": 13984,
       "fig-03": 787598,
-      "fig-04": 1703,
-      "data": 205880
+      "fig-04": 1703
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-01.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-02.csv",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-03.csv",
-      "fig-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-04.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-data.zip"
+      "fig-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-25/arpc-brief-2026-25-fig-04.csv"
     }
   },
   {
@@ -244,8 +245,8 @@
       "pdf": "2026/arpc-brief-2026-26/arpc-brief-2026-26.pdf",
       "cover": "2026/arpc-brief-2026-26/arpc-brief-2026-26-cover.jpg",
       "md": "2026/arpc-brief-2026-26/arpc-brief-2026-26.md",
-      "tab-01": "2026/arpc-brief-2026-26/arpc-brief-2026-26-tab-01.csv",
-      "data": "2026/arpc-brief-2026-26/arpc-brief-2026-26-data.zip"
+      "data": "2026/arpc-brief-2026-26/arpc-brief-2026-26-data.zip",
+      "tab-01": "2026/arpc-brief-2026-26/arpc-brief-2026-26-tab-01.csv"
     },
     "exhibits": [
       {
@@ -280,15 +281,15 @@
       "pdf": 1693204,
       "cover": 33641,
       "md": 31772,
-      "tab-01": 2491,
-      "data": 1683
+      "data": 1685,
+      "tab-01": 2491
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-26/arpc-brief-2026-26-tab-01.csv"
     }
   },
   {
@@ -301,23 +302,23 @@
     "authors": [
       {
         "family": "Tsiboe",
-        "given": "F."
+        "given": "Francis"
       },
       {
         "family": "Turner",
-        "given": "D."
+        "given": "Dylan"
       },
       {
         "family": "Attah",
-        "given": "F."
+        "given": "Festus"
       },
       {
         "family": "Arita",
-        "given": "S."
+        "given": "Shawn"
       },
       {
         "family": "Steinbach",
-        "given": "S."
+        "given": "Sandro"
       }
     ],
     "author_initials": [
@@ -356,6 +357,7 @@
       "html": "2026/arpc-report-2026-08/index.html",
       "cover": "2026/arpc-report-2026-08/arpc-report-2026-08-cover.jpg",
       "md": "2026/arpc-report-2026-08/arpc-report-2026-08.md",
+      "data": "2026/arpc-report-2026-08/arpc-report-2026-08-data.zip",
       "tab-01": "2026/arpc-report-2026-08/arpc-report-2026-08-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-08/arpc-report-2026-08-tab-02.csv",
       "fig-01": "2026/arpc-report-2026-08/arpc-report-2026-08-fig-01.csv",
@@ -370,8 +372,7 @@
       "tab-05": "2026/arpc-report-2026-08/arpc-report-2026-08-tab-05.csv",
       "tab-06": "2026/arpc-report-2026-08/arpc-report-2026-08-tab-06.csv",
       "fig-12": "2026/arpc-report-2026-08/arpc-report-2026-08-fig-12.csv",
-      "fig-13": "2026/arpc-report-2026-08/arpc-report-2026-08-fig-13.csv",
-      "data": "2026/arpc-report-2026-08/arpc-report-2026-08-data.zip"
+      "fig-13": "2026/arpc-report-2026-08/arpc-report-2026-08-fig-13.csv"
     },
     "exhibits": [
       {
@@ -510,12 +511,14 @@
       }
     ],
     "source_folder": "2026-11-16 ARPC Report 2026-08 (FT DT FA SA SS)",
+    "locked": "authors",
     "path": "2026/arpc-report-2026-08",
     "bytes": {
       "pdf": 7007624,
       "html": 3494027,
       "cover": 27912,
       "md": 62014,
+      "data": 48926,
       "tab-01": 341,
       "tab-02": 910,
       "fig-01": 6748,
@@ -530,14 +533,14 @@
       "tab-05": 846,
       "tab-06": 586,
       "fig-12": 71973,
-      "fig-13": 2787,
-      "data": 48923
+      "fig-13": 2787
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-tab-02.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-fig-01.csv",
@@ -552,8 +555,7 @@
       "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-tab-05.csv",
       "tab-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-tab-06.csv",
       "fig-12": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-fig-12.csv",
-      "fig-13": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-fig-13.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-data.zip"
+      "fig-13": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-08/arpc-report-2026-08-fig-13.csv"
     }
   },
   {
@@ -809,11 +811,11 @@
       "html": "2026/arpc-brief-2026-21/index.html",
       "cover": "2026/arpc-brief-2026-21/arpc-brief-2026-21-cover.jpg",
       "md": "2026/arpc-brief-2026-21/arpc-brief-2026-21.md",
+      "data": "2026/arpc-brief-2026-21/arpc-brief-2026-21-data.zip",
       "fig-01": "2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-01.csv",
       "fig-02": "2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-02.csv",
       "fig-03": "2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-03.csv",
-      "fig-04": "2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-04.csv",
-      "data": "2026/arpc-brief-2026-21/arpc-brief-2026-21-data.zip"
+      "fig-04": "2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-04.csv"
     },
     "exhibits": [
       {
@@ -852,22 +854,22 @@
       "html": 554784,
       "cover": 33859,
       "md": 18710,
+      "data": 6043,
       "fig-01": 2446,
       "fig-02": 5675,
       "fig-03": 5225,
-      "fig-04": 1584,
-      "data": 6039
+      "fig-04": 1584
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-01.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-02.csv",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-03.csv",
-      "fig-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-04.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-data.zip"
+      "fig-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-21/arpc-brief-2026-21-fig-04.csv"
     }
   },
   {
@@ -907,11 +909,11 @@
       "pdf": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10.pdf",
       "cover": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-cover.jpg",
       "md": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10.md",
+      "data": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-data.zip",
       "fig-01": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-01.csv",
       "fig-02": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-02.csv",
       "fig-03": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-03.csv",
-      "tab-01": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-tab-01.csv",
-      "data": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-data.zip"
+      "tab-01": "2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-tab-01.csv"
     },
     "exhibits": [
       {
@@ -949,21 +951,21 @@
       "pdf": 59462047,
       "cover": 22258,
       "md": 21287,
+      "data": 2585,
       "fig-01": 2551,
       "fig-02": 2690,
       "fig-03": 1628,
-      "tab-01": 784,
-      "data": 2583
+      "tab-01": 784
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-01.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-02.csv",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-fig-03.csv",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-data.zip"
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-10/arpc-white-paper-2026-10-tab-01.csv"
     }
   },
   {
@@ -1041,6 +1043,7 @@
       "html": "2026/arpc-report-2026-07/index.html",
       "preview": "2026/arpc-report-2026-07/arpc-report-2026-07-preview.jpg",
       "md": "2026/arpc-report-2026-07/arpc-report-2026-07.md",
+      "data": "2026/arpc-report-2026-07/arpc-report-2026-07-data.zip",
       "tab-01": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-02.csv",
       "tab-03": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-03.csv",
@@ -1065,8 +1068,7 @@
       "fig-18": "2026/arpc-report-2026-07/arpc-report-2026-07-fig-18.csv",
       "tab-06": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-06.csv",
       "fig-22": "2026/arpc-report-2026-07/arpc-report-2026-07-fig-22.csv",
-      "tab-07": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-07.csv",
-      "data": "2026/arpc-report-2026-07/arpc-report-2026-07-data.zip"
+      "tab-07": "2026/arpc-report-2026-07/arpc-report-2026-07-tab-07.csv"
     },
     "exhibits": [
       {
@@ -1280,6 +1282,7 @@
       "html": 4631163,
       "preview": 297855,
       "md": 161695,
+      "data": 1450648,
       "tab-01": 1145,
       "tab-02": 1205,
       "tab-03": 260,
@@ -1304,14 +1307,14 @@
       "fig-18": 3746,
       "tab-06": 1053,
       "fig-22": 40631,
-      "tab-07": 229,
-      "data": 1450645
+      "tab-07": 229
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/",
       "preview": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-preview.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-03.csv",
@@ -1336,8 +1339,7 @@
       "fig-18": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-fig-18.csv",
       "tab-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-06.csv",
       "fig-22": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-fig-22.csv",
-      "tab-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-07.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-data.zip"
+      "tab-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-07/arpc-report-2026-07-tab-07.csv"
     }
   },
   {
@@ -1383,9 +1385,9 @@
       "pdf": "2026/arpc-brief-2026-18/arpc-brief-2026-18.pdf",
       "cover": "2026/arpc-brief-2026-18/arpc-brief-2026-18-cover.jpg",
       "md": "2026/arpc-brief-2026-18/arpc-brief-2026-18.md",
+      "data": "2026/arpc-brief-2026-18/arpc-brief-2026-18-data.zip",
       "fig-01": "2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-01.csv",
-      "fig-02": "2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-02.csv",
-      "data": "2026/arpc-brief-2026-18/arpc-brief-2026-18-data.zip"
+      "fig-02": "2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-02.csv"
     },
     "exhibits": [
       {
@@ -1409,17 +1411,17 @@
       "pdf": 3484475,
       "cover": 31060,
       "md": 18252,
+      "data": 3631,
       "fig-01": 13306,
-      "fig-02": 79,
-      "data": 3628
+      "fig-02": 79
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-18/arpc-brief-2026-18-fig-02.csv"
     }
   },
   {
@@ -1467,6 +1469,7 @@
       "html": "2026/arpc-report-2026-06/index.html",
       "preview": "2026/arpc-report-2026-06/arpc-report-2026-06-preview.jpg",
       "md": "2026/arpc-report-2026-06/arpc-report-2026-06.md",
+      "data": "2026/arpc-report-2026-06/arpc-report-2026-06-data.zip",
       "fig-02": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-02.csv",
       "fig-03": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-03.csv",
       "tab-01": "2026/arpc-report-2026-06/arpc-report-2026-06-tab-01.csv",
@@ -1483,8 +1486,7 @@
       "fig-14": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-14.csv",
       "fig-16": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-16.csv",
       "fig-17": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-17.csv",
-      "fig-18": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-18.csv",
-      "data": "2026/arpc-report-2026-06/arpc-report-2026-06-data.zip"
+      "fig-18": "2026/arpc-report-2026-06/arpc-report-2026-06-fig-18.csv"
     },
     "exhibits": [
       {
@@ -1628,6 +1630,7 @@
       "html": 5921499,
       "preview": 201363,
       "md": 157896,
+      "data": 603031,
       "fig-02": 52165,
       "fig-03": 8169,
       "tab-01": 1320,
@@ -1644,14 +1647,14 @@
       "fig-14": 57200,
       "fig-16": 4477,
       "fig-17": 3662313,
-      "fig-18": 993,
-      "data": 603029
+      "fig-18": 993
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/",
       "preview": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-preview.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-data.zip",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-02.csv",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-03.csv",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-tab-01.csv",
@@ -1668,8 +1671,7 @@
       "fig-14": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-14.csv",
       "fig-16": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-16.csv",
       "fig-17": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-17.csv",
-      "fig-18": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-18.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-data.zip"
+      "fig-18": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-06/arpc-report-2026-06-fig-18.csv"
     }
   },
   {
@@ -1805,14 +1807,14 @@
       "pdf": "2026/arpc-report-2026-05/arpc-report-2026-05.pdf",
       "cover": "2026/arpc-report-2026-05/arpc-report-2026-05-cover.jpg",
       "md": "2026/arpc-report-2026-05/arpc-report-2026-05.md",
+      "data": "2026/arpc-report-2026-05/arpc-report-2026-05-data.zip",
       "tab-01": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-02.csv",
       "tab-03": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-03.csv",
       "tab-04": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-04.csv",
       "tab-05": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-05.csv",
       "tab-06": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-06.csv",
-      "tab-07": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-07.csv",
-      "data": "2026/arpc-report-2026-05/arpc-report-2026-05-data.zip"
+      "tab-07": "2026/arpc-report-2026-05/arpc-report-2026-05-tab-07.csv"
     },
     "exhibits": [
       {
@@ -1962,27 +1964,27 @@
       "pdf": 6274951,
       "cover": 29886,
       "md": 69534,
+      "data": 4814,
       "tab-01": 1570,
       "tab-02": 1205,
       "tab-03": 368,
       "tab-04": 603,
       "tab-05": 370,
       "tab-06": 429,
-      "tab-07": 335,
-      "data": 4812
+      "tab-07": 335
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-03.csv",
       "tab-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-04.csv",
       "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-05.csv",
       "tab-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-06.csv",
-      "tab-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-07.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-data.zip"
+      "tab-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-05/arpc-report-2026-05-tab-07.csv"
     }
   },
   {
@@ -2109,8 +2111,8 @@
       "pdf": "2026/arpc-brief-2026-17/arpc-brief-2026-17.pdf",
       "cover": "2026/arpc-brief-2026-17/arpc-brief-2026-17-cover.jpg",
       "md": "2026/arpc-brief-2026-17/arpc-brief-2026-17.md",
-      "tab-01": "2026/arpc-brief-2026-17/arpc-brief-2026-17-tab-01.csv",
-      "data": "2026/arpc-brief-2026-17/arpc-brief-2026-17-data.zip"
+      "data": "2026/arpc-brief-2026-17/arpc-brief-2026-17-data.zip",
+      "tab-01": "2026/arpc-brief-2026-17/arpc-brief-2026-17-tab-01.csv"
     },
     "exhibits": [
       {
@@ -2139,15 +2141,15 @@
       "pdf": 1503229,
       "cover": 32128,
       "md": 20342,
-      "tab-01": 577,
-      "data": 1067
+      "data": 1068,
+      "tab-01": 577
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-17/arpc-brief-2026-17-tab-01.csv"
     }
   },
   {
@@ -2218,6 +2220,7 @@
       "html": "2026/arpc-report-2026-04/index.html",
       "preview": "2026/arpc-report-2026-04/arpc-report-2026-04-preview.jpg",
       "md": "2026/arpc-report-2026-04/arpc-report-2026-04.md",
+      "data": "2026/arpc-report-2026-04/arpc-report-2026-04-data.zip",
       "tab-01": "2026/arpc-report-2026-04/arpc-report-2026-04-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-04/arpc-report-2026-04-tab-02.csv",
       "fig-01": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-01.csv",
@@ -2229,8 +2232,7 @@
       "fig-06": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-06.csv",
       "fig-07": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-07.csv",
       "fig-08": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-08.csv",
-      "fig-09": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-09.csv",
-      "data": "2026/arpc-report-2026-04/arpc-report-2026-04-data.zip"
+      "fig-09": "2026/arpc-report-2026-04/arpc-report-2026-04-fig-09.csv"
     },
     "exhibits": [
       {
@@ -2333,6 +2335,7 @@
       "html": 2390514,
       "preview": 239439,
       "md": 79101,
+      "data": 38087,
       "tab-01": 600,
       "tab-02": 941,
       "fig-01": 13307,
@@ -2344,14 +2347,14 @@
       "fig-06": 1634,
       "fig-07": 172295,
       "fig-08": 3383,
-      "fig-09": 3469,
-      "data": 38084
+      "fig-09": 3469
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/",
       "preview": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-preview.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-tab-02.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-01.csv",
@@ -2363,8 +2366,7 @@
       "fig-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-06.csv",
       "fig-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-07.csv",
       "fig-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-08.csv",
-      "fig-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-09.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-data.zip"
+      "fig-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-04/arpc-report-2026-04-fig-09.csv"
     }
   },
   {
@@ -2427,10 +2429,10 @@
       "pdf": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09.pdf",
       "cover": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-cover.jpg",
       "md": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09.md",
+      "data": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-01.csv",
       "tab-02": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-02.csv",
-      "tab-03": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-03.csv",
-      "data": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-data.zip"
+      "tab-03": "2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-03.csv"
     },
     "exhibits": [
       {
@@ -2510,19 +2512,19 @@
       "pdf": 1788626,
       "cover": 24202,
       "md": 48978,
+      "data": 2334,
       "tab-01": 314,
       "tab-02": 183,
-      "tab-03": 766,
-      "data": 2333
+      "tab-03": 766
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-02.csv",
-      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-data.zip"
+      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-09/arpc-white-paper-2026-09-tab-03.csv"
     }
   },
   {
@@ -2567,8 +2569,8 @@
       "pdf": "2026/arpc-report-2026-03/arpc-report-2026-03.pdf",
       "cover": "2026/arpc-report-2026-03/arpc-report-2026-03-cover.jpg",
       "md": "2026/arpc-report-2026-03/arpc-report-2026-03.md",
-      "tab-01": "2026/arpc-report-2026-03/arpc-report-2026-03-tab-01.csv",
-      "data": "2026/arpc-report-2026-03/arpc-report-2026-03-data.zip"
+      "data": "2026/arpc-report-2026-03/arpc-report-2026-03-data.zip",
+      "tab-01": "2026/arpc-report-2026-03/arpc-report-2026-03-tab-01.csv"
     },
     "exhibits": [
       {
@@ -2615,15 +2617,15 @@
       "pdf": 11577947,
       "cover": 28599,
       "md": 74393,
-      "tab-01": 1690,
-      "data": 1633
+      "data": 1634,
+      "tab-01": 1690
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-03/arpc-report-2026-03-tab-01.csv"
     }
   },
   {
@@ -2667,12 +2669,12 @@
       "pdf": "2026/arpc-report-2026-02/arpc-report-2026-02.pdf",
       "cover": "2026/arpc-report-2026-02/arpc-report-2026-02-cover.jpg",
       "md": "2026/arpc-report-2026-02/arpc-report-2026-02.md",
+      "data": "2026/arpc-report-2026-02/arpc-report-2026-02-data.zip",
       "tab-01": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-02.csv",
       "tab-03": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-03.csv",
       "tab-04": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-04.csv",
-      "tab-05": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-05.csv",
-      "data": "2026/arpc-report-2026-02/arpc-report-2026-02-data.zip"
+      "tab-05": "2026/arpc-report-2026-02/arpc-report-2026-02-tab-05.csv"
     },
     "exhibits": [
       {
@@ -2761,23 +2763,23 @@
       "pdf": 3992274,
       "cover": 24264,
       "md": 67392,
+      "data": 2737,
       "tab-01": 322,
       "tab-02": 119,
       "tab-03": 274,
       "tab-04": 538,
-      "tab-05": 611,
-      "data": 2735
+      "tab-05": 611
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-03.csv",
       "tab-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-04.csv",
-      "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-05.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-data.zip"
+      "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-02/arpc-report-2026-02-tab-05.csv"
     }
   },
   {
@@ -2829,8 +2831,8 @@
       "pdf": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08.pdf",
       "cover": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-cover.jpg",
       "md": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08.md",
-      "tab-01": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-tab-01.csv",
-      "data": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-data.zip"
+      "data": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-data.zip",
+      "tab-01": "2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-tab-01.csv"
     },
     "exhibits": [
       {
@@ -2853,15 +2855,15 @@
       "pdf": 8489266,
       "cover": 22577,
       "md": 26008,
-      "tab-01": 942,
-      "data": 1337
+      "data": 1336,
+      "tab-01": 942
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-08/arpc-white-paper-2026-08-tab-01.csv"
     }
   },
   {
@@ -2900,8 +2902,8 @@
       "pdf": "2026/arpc-brief-2026-16/arpc-brief-2026-16.pdf",
       "cover": "2026/arpc-brief-2026-16/arpc-brief-2026-16-cover.jpg",
       "md": "2026/arpc-brief-2026-16/arpc-brief-2026-16.md",
-      "fig-01": "2026/arpc-brief-2026-16/arpc-brief-2026-16-fig-01.csv",
-      "data": "2026/arpc-brief-2026-16/arpc-brief-2026-16-data.zip"
+      "data": "2026/arpc-brief-2026-16/arpc-brief-2026-16-data.zip",
+      "fig-01": "2026/arpc-brief-2026-16/arpc-brief-2026-16-fig-01.csv"
     },
     "exhibits": [
       {
@@ -2930,15 +2932,15 @@
       "pdf": 7982449,
       "cover": 31322,
       "md": 12245,
-      "fig-01": 3677,
-      "data": 2015
+      "data": 2017,
+      "fig-01": 3677
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16.md",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16-fig-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16-data.zip",
+      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-16/arpc-brief-2026-16-fig-01.csv"
     }
   },
   {
@@ -3006,6 +3008,7 @@
       "html": "2026/arpc-report-2026-01/index.html",
       "preview": "2026/arpc-report-2026-01/arpc-report-2026-01-preview.jpg",
       "md": "2026/arpc-report-2026-01/arpc-report-2026-01.md",
+      "data": "2026/arpc-report-2026-01/arpc-report-2026-01-data.zip",
       "tab-01": "2026/arpc-report-2026-01/arpc-report-2026-01-tab-01.csv",
       "tab-02": "2026/arpc-report-2026-01/arpc-report-2026-01-tab-02.csv",
       "fig-01": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-01.csv",
@@ -3016,8 +3019,7 @@
       "fig-06": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-06.csv",
       "fig-07": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-07.csv",
       "fig-08": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-08.csv",
-      "fig-09": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-09.csv",
-      "data": "2026/arpc-report-2026-01/arpc-report-2026-01-data.zip"
+      "fig-09": "2026/arpc-report-2026-01/arpc-report-2026-01-fig-09.csv"
     },
     "exhibits": [
       {
@@ -3107,6 +3109,7 @@
       "html": 1989249,
       "preview": 220599,
       "md": 82835,
+      "data": 18532,
       "tab-01": 646,
       "tab-02": 603,
       "fig-01": 19406,
@@ -3117,14 +3120,14 @@
       "fig-06": 12328,
       "fig-07": 16346,
       "fig-08": 1408,
-      "fig-09": 9026,
-      "data": 18529
+      "fig-09": 9026
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01.pdf",
       "html": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/",
       "preview": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-preview.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-tab-02.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-01.csv",
@@ -3135,8 +3138,7 @@
       "fig-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-06.csv",
       "fig-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-07.csv",
       "fig-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-08.csv",
-      "fig-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-09.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-data.zip"
+      "fig-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-report-2026-01/arpc-report-2026-01-fig-09.csv"
     }
   },
   {
@@ -3417,10 +3419,10 @@
       "pdf": "2026/arpc-brief-2026-12/arpc-brief-2026-12.pdf",
       "cover": "2026/arpc-brief-2026-12/arpc-brief-2026-12-cover.jpg",
       "md": "2026/arpc-brief-2026-12/arpc-brief-2026-12.md",
+      "data": "2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip",
       "fig-01": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-01.csv",
       "fig-02": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-02.csv",
-      "fig-03": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv",
-      "data": "2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip"
+      "fig-03": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv"
     },
     "exhibits": [
       {
@@ -3451,19 +3453,19 @@
       "pdf": 6292583,
       "cover": 33145,
       "md": 13700,
+      "data": 83942,
       "fig-01": 579,
       "fig-02": 417942,
-      "fig-03": 2860,
-      "data": 83940
+      "fig-03": 2860
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-01.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-02.csv",
-      "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip"
+      "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv"
     }
   },
   {
@@ -3519,8 +3521,8 @@
       "pdf": "2026/arpc-brief-2026-11/arpc-brief-2026-11.pdf",
       "cover": "2026/arpc-brief-2026-11/arpc-brief-2026-11-cover.jpg",
       "md": "2026/arpc-brief-2026-11/arpc-brief-2026-11.md",
-      "tab-01": "2026/arpc-brief-2026-11/arpc-brief-2026-11-tab-01.csv",
-      "data": "2026/arpc-brief-2026-11/arpc-brief-2026-11-data.zip"
+      "data": "2026/arpc-brief-2026-11/arpc-brief-2026-11-data.zip",
+      "tab-01": "2026/arpc-brief-2026-11/arpc-brief-2026-11-tab-01.csv"
     },
     "exhibits": [
       {
@@ -3549,15 +3551,15 @@
       "pdf": 4536243,
       "cover": 29920,
       "md": 14069,
-      "tab-01": 293,
-      "data": 987
+      "data": 989,
+      "tab-01": 293
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-11/arpc-brief-2026-11-tab-01.csv"
     }
   },
   {
@@ -3612,10 +3614,10 @@
       "pdf": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07.pdf",
       "cover": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-cover.jpg",
       "md": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07.md",
+      "data": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-01.csv",
       "tab-02": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-02.csv",
-      "tab-03": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-03.csv",
-      "data": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-data.zip"
+      "tab-03": "2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-03.csv"
     },
     "exhibits": [
       {
@@ -3743,19 +3745,19 @@
       "pdf": 2567631,
       "cover": 19765,
       "md": 70439,
+      "data": 2515,
       "tab-01": 293,
       "tab-02": 856,
-      "tab-03": 260,
-      "data": 2513
+      "tab-03": 260
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-02.csv",
-      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-data.zip"
+      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-07/arpc-white-paper-2026-07-tab-03.csv"
     }
   },
   {
@@ -3823,10 +3825,10 @@
       "pdf": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06.pdf",
       "cover": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-cover.jpg",
       "md": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06.md",
+      "data": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-01.csv",
       "tab-02": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-02.csv",
-      "tab-03": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-03.csv",
-      "data": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-data.zip"
+      "tab-03": "2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-03.csv"
     },
     "exhibits": [
       {
@@ -3890,19 +3892,19 @@
       "pdf": 1022516,
       "cover": 22249,
       "md": 45532,
+      "data": 2016,
       "tab-01": 286,
       "tab-02": 273,
-      "tab-03": 412,
-      "data": 2014
+      "tab-03": 412
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-02.csv",
-      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-data.zip"
+      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-06/arpc-white-paper-2026-06-tab-03.csv"
     }
   },
   {
@@ -3970,6 +3972,7 @@
       "pdf": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05.pdf",
       "cover": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-cover.jpg",
       "md": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05.md",
+      "data": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-data.zip",
       "tab-01": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-01.csv",
       "tab-02": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-02.csv",
       "tab-03": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-03.csv",
@@ -3978,8 +3981,7 @@
       "tab-06": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-06.csv",
       "tab-07": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-07.csv",
       "tab-08": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-08.csv",
-      "tab-09": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-09.csv",
-      "data": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-data.zip"
+      "tab-09": "2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-09.csv"
     },
     "exhibits": [
       {
@@ -4053,6 +4055,7 @@
       "pdf": 308978,
       "cover": 24582,
       "md": 59831,
+      "data": 4509,
       "tab-01": 857,
       "tab-02": 609,
       "tab-03": 209,
@@ -4061,13 +4064,13 @@
       "tab-06": 276,
       "tab-07": 249,
       "tab-08": 119,
-      "tab-09": 476,
-      "data": 4506
+      "tab-09": 476
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-03.csv",
@@ -4076,8 +4079,7 @@
       "tab-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-06.csv",
       "tab-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-07.csv",
       "tab-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-08.csv",
-      "tab-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-09.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-data.zip"
+      "tab-09": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-05/arpc-working-paper-2026-05-tab-09.csv"
     }
   },
   {
@@ -4205,13 +4207,13 @@
       "pdf": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03.pdf",
       "cover": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-cover.jpg",
       "md": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03.md",
+      "data": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-data.zip",
       "tab-01": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-01.csv",
       "tab-02": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-02.csv",
       "tab-03": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-03.csv",
       "tab-04": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-04.csv",
       "fig-01": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-01.csv",
-      "fig-03": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-03.csv",
-      "data": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-data.zip"
+      "fig-03": "2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-03.csv"
     },
     "exhibits": [
       {
@@ -4275,25 +4277,25 @@
       "pdf": 2527666,
       "cover": 18680,
       "md": 176309,
+      "data": 6293,
       "tab-01": 3358,
       "tab-02": 1108,
       "tab-03": 1263,
       "tab-04": 667,
       "fig-01": 3524,
-      "fig-03": 4079,
-      "data": 6290
+      "fig-03": 4079
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-03.csv",
       "tab-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-tab-04.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-01.csv",
-      "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-data.zip"
+      "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-03/arpc-working-paper-2026-03-fig-03.csv"
     }
   },
   {
@@ -4347,12 +4349,12 @@
       "pdf": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05.pdf",
       "cover": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-cover.jpg",
       "md": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05.md",
+      "data": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-01.csv",
       "tab-02": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-02.csv",
       "tab-03": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-03.csv",
       "tab-04": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-04.csv",
-      "tab-05": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-05.csv",
-      "data": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-data.zip"
+      "tab-05": "2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-05.csv"
     },
     "exhibits": [
       {
@@ -4433,23 +4435,23 @@
       "pdf": 445419,
       "cover": 20533,
       "md": 43694,
+      "data": 3509,
       "tab-01": 500,
       "tab-02": 820,
       "tab-03": 799,
       "tab-04": 734,
-      "tab-05": 748,
-      "data": 3504
+      "tab-05": 748
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-03.csv",
       "tab-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-04.csv",
-      "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-05.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-data.zip"
+      "tab-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-05/arpc-white-paper-2026-05-tab-05.csv"
     }
   },
   {
@@ -4651,13 +4653,13 @@
       "pdf": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02.pdf",
       "cover": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-cover.jpg",
       "md": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02.md",
+      "data": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-data.zip",
       "tab-01": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-01.csv",
       "tab-02": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-02.csv",
       "tab-03": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-03.csv",
       "tab-04": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-04.csv",
       "fig-01": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-01.csv",
-      "fig-02": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-02.csv",
-      "data": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-data.zip"
+      "fig-02": "2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-02.csv"
     },
     "exhibits": [
       {
@@ -4733,25 +4735,25 @@
       "pdf": 3152916,
       "cover": 18812,
       "md": 164041,
+      "data": 10955,
       "tab-01": 1614,
       "tab-02": 2921,
       "tab-03": 3212,
       "tab-04": 1261,
       "fig-01": 5342,
-      "fig-02": 17530,
-      "data": 10953
+      "fig-02": 17530
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-03.csv",
       "tab-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-tab-04.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-02/arpc-working-paper-2026-02-fig-02.csv"
     }
   },
   {
@@ -4988,9 +4990,9 @@
       "pdf": "2026/arpc-brief-2026-06/arpc-brief-2026-06.pdf",
       "cover": "2026/arpc-brief-2026-06/arpc-brief-2026-06-cover.jpg",
       "md": "2026/arpc-brief-2026-06/arpc-brief-2026-06.md",
+      "data": "2026/arpc-brief-2026-06/arpc-brief-2026-06-data.zip",
       "fig-01": "2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-01.csv",
-      "fig-02": "2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-02.csv",
-      "data": "2026/arpc-brief-2026-06/arpc-brief-2026-06-data.zip"
+      "fig-02": "2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-02.csv"
     },
     "exhibits": [
       {
@@ -5014,17 +5016,17 @@
       "pdf": 4676155,
       "cover": 32015,
       "md": 10587,
+      "data": 3121,
       "fig-01": 561,
-      "fig-02": 4534,
-      "data": 3118
+      "fig-02": 4534
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-06/arpc-brief-2026-06-fig-02.csv"
     }
   },
   {
@@ -5076,9 +5078,9 @@
       "pdf": "2026/arpc-brief-2026-05/arpc-brief-2026-05.pdf",
       "cover": "2026/arpc-brief-2026-05/arpc-brief-2026-05-cover.jpg",
       "md": "2026/arpc-brief-2026-05/arpc-brief-2026-05.md",
+      "data": "2026/arpc-brief-2026-05/arpc-brief-2026-05-data.zip",
       "tab-01": "2026/arpc-brief-2026-05/arpc-brief-2026-05-tab-01.csv",
-      "fig-01": "2026/arpc-brief-2026-05/arpc-brief-2026-05-fig-01.csv",
-      "data": "2026/arpc-brief-2026-05/arpc-brief-2026-05-data.zip"
+      "fig-01": "2026/arpc-brief-2026-05/arpc-brief-2026-05-fig-01.csv"
     },
     "exhibits": [
       {
@@ -5109,17 +5111,17 @@
       "pdf": 13908844,
       "cover": 33906,
       "md": 14046,
+      "data": 1225,
       "tab-01": 285,
-      "fig-01": 92,
-      "data": 1223
+      "fig-01": 92
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-tab-01.csv",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-fig-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-data.zip"
+      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-05/arpc-brief-2026-05-fig-01.csv"
     }
   },
   {
@@ -5243,10 +5245,10 @@
       "pdf": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03.pdf",
       "cover": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-cover.jpg",
       "md": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03.md",
+      "data": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-01.csv",
       "tab-02": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-02.csv",
-      "tab-03": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-03.csv",
-      "data": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-data.zip"
+      "tab-03": "2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-03.csv"
     },
     "exhibits": [
       {
@@ -5379,19 +5381,19 @@
       "pdf": 1950088,
       "cover": 18721,
       "md": 48540,
+      "data": 2789,
       "tab-01": 1512,
       "tab-02": 1250,
-      "tab-03": 744,
-      "data": 2787
+      "tab-03": 744
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-02.csv",
-      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-data.zip"
+      "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-03/arpc-white-paper-2026-03-tab-03.csv"
     }
   },
   {
@@ -5458,13 +5460,13 @@
       "pdf": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02.pdf",
       "cover": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-cover.jpg",
       "md": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02.md",
+      "data": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-data.zip",
       "fig-03": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-03.csv",
       "fig-04": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-04.csv",
       "fig-08": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-08.csv",
       "fig-10": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-10.csv",
       "tab-01": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-01.csv",
-      "tab-02": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-02.csv",
-      "data": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-data.zip"
+      "tab-02": "2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-02.csv"
     },
     "exhibits": [
       {
@@ -5553,25 +5555,25 @@
       "pdf": 1585104,
       "cover": 22354,
       "md": 49537,
+      "data": 11183,
       "fig-03": 357,
       "fig-04": 35026,
       "fig-08": 1892,
       "fig-10": 3340,
       "tab-01": 889,
-      "tab-02": 889,
-      "data": 11180
+      "tab-02": 889
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-data.zip",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-03.csv",
       "fig-04": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-04.csv",
       "fig-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-08.csv",
       "fig-10": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-fig-10.csv",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-01.csv",
-      "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-data.zip"
+      "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-02/arpc-white-paper-2026-02-tab-02.csv"
     }
   },
   {
@@ -5624,8 +5626,8 @@
       "pdf": "2026/arpc-brief-2026-03/arpc-brief-2026-03.pdf",
       "cover": "2026/arpc-brief-2026-03/arpc-brief-2026-03-cover.jpg",
       "md": "2026/arpc-brief-2026-03/arpc-brief-2026-03.md",
-      "fig-01": "2026/arpc-brief-2026-03/arpc-brief-2026-03-fig-01.csv",
-      "data": "2026/arpc-brief-2026-03/arpc-brief-2026-03-data.zip"
+      "data": "2026/arpc-brief-2026-03/arpc-brief-2026-03-data.zip",
+      "fig-01": "2026/arpc-brief-2026-03/arpc-brief-2026-03-fig-01.csv"
     },
     "exhibits": [
       {
@@ -5643,15 +5645,15 @@
       "pdf": 5669979,
       "cover": 33857,
       "md": 8687,
-      "fig-01": 3340,
-      "data": 2205
+      "data": 2207,
+      "fig-01": 3340
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03.md",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03-fig-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03-data.zip",
+      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-03/arpc-brief-2026-03-fig-01.csv"
     }
   },
   {
@@ -5772,8 +5774,8 @@
       "pdf": "2026/arpc-brief-2026-02/arpc-brief-2026-02.pdf",
       "cover": "2026/arpc-brief-2026-02/arpc-brief-2026-02-cover.jpg",
       "md": "2026/arpc-brief-2026-02/arpc-brief-2026-02.md",
-      "fig-01": "2026/arpc-brief-2026-02/arpc-brief-2026-02-fig-01.csv",
-      "data": "2026/arpc-brief-2026-02/arpc-brief-2026-02-data.zip"
+      "data": "2026/arpc-brief-2026-02/arpc-brief-2026-02-data.zip",
+      "fig-01": "2026/arpc-brief-2026-02/arpc-brief-2026-02-fig-01.csv"
     },
     "exhibits": [
       {
@@ -5796,15 +5798,15 @@
       "pdf": 4943635,
       "cover": 32591,
       "md": 8029,
-      "fig-01": 1892,
-      "data": 1220
+      "data": 1225,
+      "fig-01": 1892
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02.md",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02-fig-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02-data.zip",
+      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-02/arpc-brief-2026-02-fig-01.csv"
     }
   },
   {
@@ -5862,6 +5864,7 @@
       "pdf": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01.pdf",
       "cover": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-cover.jpg",
       "md": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01.md",
+      "data": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-data.zip",
       "tab-01": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-01.csv",
       "tab-02": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-02.csv",
       "tab-03": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-03.csv",
@@ -5886,8 +5889,7 @@
       "tab-22": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-22.csv",
       "tab-23": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-23.csv",
       "tab-24": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-24.csv",
-      "tab-25": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-25.csv",
-      "data": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-data.zip"
+      "tab-25": "2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-25.csv"
     },
     "exhibits": [
       {
@@ -6128,6 +6130,7 @@
       "pdf": 3422169,
       "cover": 19921,
       "md": 130335,
+      "data": 15386,
       "tab-01": 871,
       "tab-02": 178,
       "tab-03": 174,
@@ -6152,13 +6155,13 @@
       "tab-22": 1213,
       "tab-23": 1203,
       "tab-24": 1232,
-      "tab-25": 1230,
-      "data": 15384
+      "tab-25": 1230
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-03.csv",
@@ -6183,8 +6186,7 @@
       "tab-22": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-22.csv",
       "tab-23": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-23.csv",
       "tab-24": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-24.csv",
-      "tab-25": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-25.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-data.zip"
+      "tab-25": "https://library.arpc-ndsu.workers.dev/2026/arpc-working-paper-2026-01/arpc-working-paper-2026-01-tab-25.csv"
     }
   },
   {
@@ -6231,6 +6233,7 @@
       "pdf": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01.pdf",
       "cover": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-cover.jpg",
       "md": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01.md",
+      "data": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-data.zip",
       "tab-01": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-tab-01.csv",
       "fig-01": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-01.csv",
       "fig-02": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-02.csv",
@@ -6239,8 +6242,7 @@
       "fig-05": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-05.csv",
       "fig-06": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-06.csv",
       "fig-07": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-07.csv",
-      "fig-08": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-08.csv",
-      "data": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-data.zip"
+      "fig-08": "2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-08.csv"
     },
     "exhibits": [
       {
@@ -6322,6 +6324,7 @@
       "pdf": 3680709,
       "cover": 21690,
       "md": 44443,
+      "data": 123784,
       "tab-01": 957,
       "fig-01": 2585,
       "fig-02": 1892,
@@ -6330,13 +6333,13 @@
       "fig-05": 4711,
       "fig-06": 3340,
       "fig-07": 2830,
-      "fig-08": 2830,
-      "data": 123782
+      "fig-08": 2830
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-tab-01.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-01.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-02.csv",
@@ -6345,8 +6348,7 @@
       "fig-05": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-05.csv",
       "fig-06": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-06.csv",
       "fig-07": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-07.csv",
-      "fig-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-08.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-data.zip"
+      "fig-08": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-01/arpc-white-paper-2026-01-fig-08.csv"
     }
   },
   {
@@ -6399,9 +6401,9 @@
       "pdf": "2025/arpc-brief-2025-18/arpc-brief-2025-18.pdf",
       "cover": "2025/arpc-brief-2025-18/arpc-brief-2025-18-cover.jpg",
       "md": "2025/arpc-brief-2025-18/arpc-brief-2025-18.md",
+      "data": "2025/arpc-brief-2025-18/arpc-brief-2025-18-data.zip",
       "fig-01": "2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-01.csv",
-      "fig-02": "2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-02.csv",
-      "data": "2025/arpc-brief-2025-18/arpc-brief-2025-18-data.zip"
+      "fig-02": "2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-02.csv"
     },
     "exhibits": [
       {
@@ -6425,17 +6427,17 @@
       "pdf": 4368273,
       "cover": 33413,
       "md": 12008,
+      "data": 7261,
       "fig-01": 357,
-      "fig-02": 35026,
-      "data": 7257
+      "fig-02": 35026
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-18/arpc-brief-2025-18-fig-02.csv"
     }
   },
   {
@@ -6481,14 +6483,14 @@
       "pdf": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01.pdf",
       "cover": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-cover.jpg",
       "md": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01.md",
+      "data": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-data.zip",
       "tab-01": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-01.csv",
       "tab-02": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-02.csv",
       "tab-03": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-03.csv",
       "fig-02": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-02.csv",
       "fig-03": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-03.csv",
       "fig-04": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-04.csv",
-      "fig-05": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-05.csv",
-      "data": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-data.zip"
+      "fig-05": "2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-05.csv"
     },
     "exhibits": [
       {
@@ -6553,27 +6555,27 @@
       "pdf": 2789099,
       "cover": 19557,
       "md": 168089,
+      "data": 37667,
       "tab-01": 1788,
       "tab-02": 3196,
       "tab-03": 1868,
       "fig-02": 5342,
       "fig-03": 17530,
       "fig-04": 78136,
-      "fig-05": 24804,
-      "data": 37665
+      "fig-05": 24804
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-02.csv",
       "tab-03": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-tab-03.csv",
       "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-02.csv",
       "fig-03": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-03.csv",
       "fig-04": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-04.csv",
-      "fig-05": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-05.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-data.zip"
+      "fig-05": "https://library.arpc-ndsu.workers.dev/2025/arpc-working-paper-2025-01/arpc-working-paper-2025-01-fig-05.csv"
     }
   },
   {
@@ -6619,14 +6621,14 @@
       "Risk and Uncertainty"
     ],
     "language": "English",
-    "pages": [1, 6],
+    "pages": [1, 5],
     "doi": "10.22004/ag.econ.384742",
     "files": {
       "pdf": "2025/arpc-brief-2025-17/arpc-brief-2025-17.pdf",
       "cover": "2025/arpc-brief-2025-17/arpc-brief-2025-17-cover.jpg",
       "md": "2025/arpc-brief-2025-17/arpc-brief-2025-17.md",
-      "tab-01": "2025/arpc-brief-2025-17/arpc-brief-2025-17-tab-01.csv",
-      "data": "2025/arpc-brief-2025-17/arpc-brief-2025-17-data.zip"
+      "data": "2025/arpc-brief-2025-17/arpc-brief-2025-17-data.zip",
+      "tab-01": "2025/arpc-brief-2025-17/arpc-brief-2025-17-tab-01.csv"
     },
     "exhibits": [
       {
@@ -6634,7 +6636,7 @@
         "type": "table",
         "caption": "Modeled Farmer Bridge Assistance (FBA) Payment Rates under Alternative Scenarios.",
         "data": "arpc-brief-2025-17-tab-01.csv",
-        "method": "transcribed from the published PDF, p. 3"
+        "method": "sent by author"
       }
     ],
     "source_folder": "2025-12-10 ARPC Brief 2025-17 (YZ SA DT)",
@@ -6643,15 +6645,15 @@
       "pdf": 4308683,
       "cover": 33804,
       "md": 14686,
-      "tab-01": 679,
-      "data": 1037
+      "data": 1047,
+      "tab-01": 644
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-17/arpc-brief-2025-17-tab-01.csv"
     }
   },
   {
@@ -6705,9 +6707,9 @@
       "pdf": "2025/arpc-brief-2025-16/arpc-brief-2025-16.pdf",
       "cover": "2025/arpc-brief-2025-16/arpc-brief-2025-16-cover.jpg",
       "md": "2025/arpc-brief-2025-16/arpc-brief-2025-16.md",
+      "data": "2025/arpc-brief-2025-16/arpc-brief-2025-16-data.zip",
       "fig-01": "2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-01.csv",
-      "fig-02": "2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-02.csv",
-      "data": "2025/arpc-brief-2025-16/arpc-brief-2025-16-data.zip"
+      "fig-02": "2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-02.csv"
     },
     "exhibits": [
       {
@@ -6732,17 +6734,17 @@
       "pdf": 11995501,
       "cover": 33259,
       "md": 12294,
+      "data": 826192,
       "fig-01": 11209,
-      "fig-02": 8926653,
-      "data": 826189
+      "fig-02": 8926653
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-16/arpc-brief-2025-16-fig-02.csv"
     }
   },
   {
@@ -6803,9 +6805,9 @@
       "pdf": "2025/arpc-brief-2025-15/arpc-brief-2025-15.pdf",
       "cover": "2025/arpc-brief-2025-15/arpc-brief-2025-15-cover.jpg",
       "md": "2025/arpc-brief-2025-15/arpc-brief-2025-15.md",
+      "data": "2025/arpc-brief-2025-15/arpc-brief-2025-15-data.zip",
       "fig-01": "2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-01.csv",
-      "fig-02": "2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-02.csv",
-      "data": "2025/arpc-brief-2025-15/arpc-brief-2025-15-data.zip"
+      "fig-02": "2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-02.csv"
     },
     "exhibits": [
       {
@@ -6829,17 +6831,17 @@
       "pdf": 7468018,
       "cover": 33890,
       "md": 12435,
+      "data": 3453,
       "fig-01": 1234,
-      "fig-02": 6541,
-      "data": 3450
+      "fig-02": 6541
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-15/arpc-brief-2025-15-fig-02.csv"
     }
   },
   {
@@ -6886,8 +6888,8 @@
       "pdf": "2025/arpc-brief-2025-14/arpc-brief-2025-14.pdf",
       "cover": "2025/arpc-brief-2025-14/arpc-brief-2025-14-cover.jpg",
       "md": "2025/arpc-brief-2025-14/arpc-brief-2025-14.md",
-      "tab-01": "2025/arpc-brief-2025-14/arpc-brief-2025-14-tab-01.csv",
-      "data": "2025/arpc-brief-2025-14/arpc-brief-2025-14-data.zip"
+      "data": "2025/arpc-brief-2025-14/arpc-brief-2025-14-data.zip",
+      "tab-01": "2025/arpc-brief-2025-14/arpc-brief-2025-14-tab-01.csv"
     },
     "exhibits": [
       {
@@ -6910,15 +6912,15 @@
       "pdf": 5681039,
       "cover": 34407,
       "md": 11743,
-      "tab-01": 359,
-      "data": 928
+      "data": 929,
+      "tab-01": 359
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-14/arpc-brief-2025-14-tab-01.csv"
     }
   },
   {
@@ -6967,8 +6969,8 @@
       "pdf": "2025/arpc-brief-2025-13/arpc-brief-2025-13.pdf",
       "cover": "2025/arpc-brief-2025-13/arpc-brief-2025-13-cover.jpg",
       "md": "2025/arpc-brief-2025-13/arpc-brief-2025-13.md",
-      "fig-01": "2025/arpc-brief-2025-13/arpc-brief-2025-13-fig-01.csv",
-      "data": "2025/arpc-brief-2025-13/arpc-brief-2025-13-data.zip"
+      "data": "2025/arpc-brief-2025-13/arpc-brief-2025-13-data.zip",
+      "fig-01": "2025/arpc-brief-2025-13/arpc-brief-2025-13-fig-01.csv"
     },
     "exhibits": [
       {
@@ -6985,15 +6987,15 @@
       "pdf": 4134984,
       "cover": 33403,
       "md": 9958,
-      "fig-01": 186101,
-      "data": 7792
+      "data": 7794,
+      "fig-01": 186101
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13.md",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13-fig-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13-data.zip",
+      "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-13/arpc-brief-2025-13-fig-01.csv"
     }
   },
   {
@@ -7049,9 +7051,9 @@
       "pdf": "2025/arpc-brief-2025-12/arpc-brief-2025-12.pdf",
       "cover": "2025/arpc-brief-2025-12/arpc-brief-2025-12-cover.jpg",
       "md": "2025/arpc-brief-2025-12/arpc-brief-2025-12.md",
+      "data": "2025/arpc-brief-2025-12/arpc-brief-2025-12-data.zip",
       "fig-01": "2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-01.csv",
-      "fig-02": "2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-02.csv",
-      "data": "2025/arpc-brief-2025-12/arpc-brief-2025-12-data.zip"
+      "fig-02": "2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-02.csv"
     },
     "exhibits": [
       {
@@ -7075,17 +7077,17 @@
       "pdf": 6020243,
       "cover": 34843,
       "md": 11467,
+      "data": 5322,
       "fig-01": 39706,
-      "fig-02": 655,
-      "data": 5321
+      "fig-02": 655
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-data.zip",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-12/arpc-brief-2025-12-fig-02.csv"
     }
   },
   {
@@ -7347,8 +7349,8 @@
       "pdf": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04.pdf",
       "cover": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-cover.jpg",
       "md": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04.md",
-      "tab-01": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-tab-01.csv",
-      "data": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-data.zip"
+      "data": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-data.zip",
+      "tab-01": "2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-tab-01.csv"
     },
     "exhibits": [
       {
@@ -7365,15 +7367,15 @@
       "pdf": 518185,
       "cover": 40257,
       "md": 27966,
-      "tab-01": 3549,
-      "data": 1948
+      "data": 1950,
+      "tab-01": 3549
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-04/arpc-white-paper-2025-04-tab-01.csv"
     }
   },
   {
@@ -7619,9 +7621,9 @@
       "pdf": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03.pdf",
       "cover": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-cover.jpg",
       "md": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03.md",
+      "data": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-data.zip",
       "tab-01": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-01.csv",
-      "tab-02": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-02.csv",
-      "data": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-data.zip"
+      "tab-02": "2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-02.csv"
     },
     "exhibits": [
       {
@@ -7675,17 +7677,17 @@
       "pdf": 829053,
       "cover": 44264,
       "md": 26433,
+      "data": 1303,
       "tab-01": 122,
-      "tab-02": 174,
-      "data": 1300
+      "tab-02": 174
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-01.csv",
-      "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-data.zip"
+      "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-03/arpc-white-paper-2025-03-tab-02.csv"
     }
   },
   {
@@ -7745,11 +7747,11 @@
       "pdf": "2025/arpc-brief-2025-07/arpc-brief-2025-07.pdf",
       "cover": "2025/arpc-brief-2025-07/arpc-brief-2025-07-cover.jpg",
       "md": "2025/arpc-brief-2025-07/arpc-brief-2025-07.md",
+      "data": "2025/arpc-brief-2025-07/arpc-brief-2025-07-data.zip",
       "tab-01": "2025/arpc-brief-2025-07/arpc-brief-2025-07-tab-01.csv",
       "fig-01": "2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-01.csv",
       "tab-02": "2025/arpc-brief-2025-07/arpc-brief-2025-07-tab-02.csv",
-      "fig-02": "2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-02.csv",
-      "data": "2025/arpc-brief-2025-07/arpc-brief-2025-07-data.zip"
+      "fig-02": "2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-02.csv"
     },
     "exhibits": [
       {
@@ -7799,21 +7801,21 @@
       "pdf": 4762344,
       "cover": 35123,
       "md": 10028,
+      "data": 1760,
       "tab-01": 224,
       "fig-01": 146,
       "tab-02": 296,
-      "fig-02": 142,
-      "data": 1757
+      "fig-02": 142
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-tab-01.csv",
       "fig-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-01.csv",
       "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-tab-02.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-data.zip"
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-07/arpc-brief-2025-07-fig-02.csv"
     }
   },
   {
@@ -7857,8 +7859,8 @@
       "pdf": "2025/arpc-brief-2025-06/arpc-brief-2025-06.pdf",
       "cover": "2025/arpc-brief-2025-06/arpc-brief-2025-06-cover.jpg",
       "md": "2025/arpc-brief-2025-06/arpc-brief-2025-06.md",
-      "tab-01": "2025/arpc-brief-2025-06/arpc-brief-2025-06-tab-01.csv",
-      "data": "2025/arpc-brief-2025-06/arpc-brief-2025-06-data.zip"
+      "data": "2025/arpc-brief-2025-06/arpc-brief-2025-06-data.zip",
+      "tab-01": "2025/arpc-brief-2025-06/arpc-brief-2025-06-tab-01.csv"
     },
     "exhibits": [
       {
@@ -7875,15 +7877,15 @@
       "pdf": 3458381,
       "cover": 32564,
       "md": 6081,
-      "tab-01": 591,
-      "data": 1009
+      "data": 1011,
+      "tab-01": 591
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-06/arpc-brief-2025-06-tab-01.csv"
     }
   },
   {
@@ -7931,9 +7933,9 @@
       "pdf": "2025/arpc-brief-2025-05/arpc-brief-2025-05.pdf",
       "cover": "2025/arpc-brief-2025-05/arpc-brief-2025-05-cover.jpg",
       "md": "2025/arpc-brief-2025-05/arpc-brief-2025-05.md",
+      "data": "2025/arpc-brief-2025-05/arpc-brief-2025-05-data.zip",
       "tab-01": "2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-01.csv",
-      "tab-02": "2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-02.csv",
-      "data": "2025/arpc-brief-2025-05/arpc-brief-2025-05-data.zip"
+      "tab-02": "2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-02.csv"
     },
     "exhibits": [
       {
@@ -7963,17 +7965,17 @@
       "pdf": 3732766,
       "cover": 29631,
       "md": 16355,
+      "data": 1499,
       "tab-01": 246,
-      "tab-02": 911,
-      "data": 1498
+      "tab-02": 911
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-data.zip",
       "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-01.csv",
-      "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-data.zip"
+      "tab-02": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-05/arpc-brief-2025-05-tab-02.csv"
     }
   },
   {
@@ -8023,8 +8025,8 @@
       "pdf": "2025/arpc-brief-2025-04/arpc-brief-2025-04.pdf",
       "cover": "2025/arpc-brief-2025-04/arpc-brief-2025-04-cover.jpg",
       "md": "2025/arpc-brief-2025-04/arpc-brief-2025-04.md",
-      "tab-01": "2025/arpc-brief-2025-04/arpc-brief-2025-04-tab-01.csv",
-      "data": "2025/arpc-brief-2025-04/arpc-brief-2025-04-data.zip"
+      "data": "2025/arpc-brief-2025-04/arpc-brief-2025-04-data.zip",
+      "tab-01": "2025/arpc-brief-2025-04/arpc-brief-2025-04-tab-01.csv"
     },
     "exhibits": [
       {
@@ -8047,15 +8049,15 @@
       "pdf": 3185639,
       "cover": 34003,
       "md": 9376,
-      "tab-01": 651,
-      "data": 1160
+      "data": 1162,
+      "tab-01": 651
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04.md",
-      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04-tab-01.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04-data.zip",
+      "tab-01": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-04/arpc-brief-2025-04-tab-01.csv"
     }
   },
   {
@@ -8196,9 +8198,9 @@
       "pdf": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02.pdf",
       "cover": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-cover.jpg",
       "md": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02.md",
+      "data": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-data.zip",
       "fig-05": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-05.csv",
-      "fig-06": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-06.csv",
-      "data": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-data.zip"
+      "fig-06": "2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-06.csv"
     },
     "exhibits": [
       {
@@ -8222,17 +8224,17 @@
       "pdf": 905524,
       "cover": 46171,
       "md": 32182,
+      "data": 1546,
       "fig-05": 1995,
-      "fig-06": 1978,
-      "data": 1543
+      "fig-06": 1978
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02.md",
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-data.zip",
       "fig-05": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-05.csv",
-      "fig-06": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-06.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-data.zip"
+      "fig-06": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-02/arpc-white-paper-2025-02-fig-06.csv"
     }
   },
   {
@@ -8434,8 +8436,8 @@
       "pdf": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01.pdf",
       "cover": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-cover.jpg",
       "md": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01.md",
-      "tab-03": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-tab-03.csv",
-      "data": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-data.zip"
+      "data": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-data.zip",
+      "tab-03": "2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-tab-03.csv"
     },
     "exhibits": [
       {
@@ -8452,15 +8454,15 @@
       "pdf": 753258,
       "cover": 47864,
       "md": 24206,
-      "tab-03": 159,
-      "data": 846
+      "data": 849,
+      "tab-03": 159
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01.md",
-      "tab-03": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-tab-03.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-data.zip",
+      "tab-03": "https://library.arpc-ndsu.workers.dev/2025/arpc-white-paper-2025-01/arpc-white-paper-2025-01-tab-03.csv"
     }
   }
 ]
