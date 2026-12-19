@@ -1,7 +1,7 @@
 {% comment %}
   The publication list, styled after the Publications tab of the ARPC explorers
   (arpcFCIPcoverage's explorer): dropdown filters for topic, type, year and ARPC author (kept in the page address, so a
-  filtered list can be linked), and one card per
+  filtered list can be linked), shown 10 at a time with page buttons and a per-page choice, and one card per
   publication with its cover, number and date, full title and authors. The whole card links to
   the publication's own page (/publications/<slug>/), which has the abstract, citation and the
   read, PDF, plain-text and DOI links. The search also looks in abstracts and keywords.
@@ -35,7 +35,16 @@
 .arpc-pubs .pubreset{font:12.5px var(--ap-sans);background:none;border:0;color:var(--ap-etch);text-decoration:underline;cursor:pointer;padding:4px 6px;}
 .arpc-pubs .pubfind{font:13px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:5px 13px;background:var(--ap-card);color:var(--ap-ink);flex:1 1 220px;max-width:340px;}
 .arpc-pubs .pubfind:focus{outline:none;border-color:var(--ap-etch);}
-.arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0 0 10px;}
+.arpc-pubs .pubtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;}
+.arpc-pubs .pubcount{font-size:12.5px;color:var(--ap-mut);margin:0;}
+.arpc-pubs .pubper{font-size:12.5px;color:var(--ap-mut);}
+.arpc-pubs .pubper select{font:12.5px var(--ap-sans);border:1px solid var(--ap-rule);border-radius:999px;padding:3px 8px;background:var(--ap-card);color:var(--ap-ink2);margin:0 4px;}
+.arpc-pubs .pubpager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:16px 0 4px;}
+.arpc-pubs .pubpager button{font:12.5px var(--ap-sans);min-width:34px;padding:6px 10px;border:1px solid var(--ap-rule);border-radius:3px;background:var(--ap-card);color:var(--ap-ink2);cursor:pointer;}
+.arpc-pubs .pubpager button:hover{border-color:var(--ap-etch);color:var(--ap-ink);}
+.arpc-pubs .pubpager button[aria-current=page]{background:var(--ap-etch);border-color:var(--ap-etch);color:#fff;}
+.arpc-pubs .pubpager button:disabled{opacity:.4;cursor:default;}
+.arpc-pubs .pubpager .gap{color:var(--ap-mut);padding:0 2px;}
 .arpc-pubs .publist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px;align-items:stretch;}
 .arpc-pubs .pubcard{position:relative;display:flex;gap:16px;padding:16px 18px;background:var(--ap-card);border:1px solid var(--ap-rule);border-radius:3px;transition:border-color .15s ease;}
 .arpc-pubs .pubcard:hover{border-color:var(--ap-etch);}
@@ -53,7 +62,8 @@
 .arpc-pubs .mut{color:var(--ap-mut);font-style:italic;}
 @media (min-width:925px){#main .archive{width:100% !important;margin-left:0 !important;padding-left:0 !important;padding-right:0 !important;float:none !important;}}
 .page__footer{position:static !important;}
-.arpc-pubs .publist{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));}
+.arpc-pubs .publist{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (max-width:760px){.arpc-pubs .publist{grid-template-columns:minmax(0,1fr);}}
 @media (max-width:620px){.arpc-pubs .pubcard{gap:12px;padding:14px;}.arpc-pubs .pubthumb{width:76px;}}
 </style>
 
@@ -85,7 +95,10 @@
       <button class="pubreset" type="button" id="pubReset" hidden>Clear</button>
     </div>
   </div>
-  <p class="pubcount" id="pubCount">{{ pubs | size }} publications</p>
+  <div class="pubtop">
+    <p class="pubcount" id="pubCount">{{ pubs | size }} publications</p>
+    <label class="pubper" hidden>Show<select id="pubPer" aria-label="Publications per page"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select>per page</label>
+  </div>
 
   <div class="publist" id="pubCards">
   {% for p in pubs %}
@@ -99,13 +112,14 @@
       <div class="pubthumb">{% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" decoding="async">{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
       <div class="pubbody">
         <div class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</div>
-        <h2><a href="{{ '/publications/' | append: p.slug | append: '/' | relative_url }}">{{ p.title }}</a></h2>
+        <h2><a href="{{ '/publications/' | append: p.slug | append: '/' | relative_url }}" target="_blank" rel="noopener">{{ p.title }}</a></h2>
         <div class="pubby" title="{{ byline | strip | escape }}">{{ byline | strip | escape }}</div>
       </div>
     </article>
   {% endfor %}
   </div>
   <p class="mut" id="pubNone" hidden>No publication matches.</p>
+  <nav class="pubpager" id="pubPager" aria-label="Pages of publications"></nav>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "ItemList", "name": "ARPC publications", "numberOfItems": {{ pubs | size }},
    "itemListElement": [{% for p in pubs %}{"@type": "ListItem", "position": {{ forloop.index }}, "url": {{ '/publications/' | append: p.slug | append: '/' | absolute_url | jsonify }}, "name": {{ p.title | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}
@@ -122,6 +136,10 @@
   var none = document.getElementById('pubNone');
   var sels = [].slice.call(root.querySelectorAll('.pubsel'));
   var reset = document.getElementById('pubReset');
+  var perSel = document.getElementById('pubPer');
+  var pager = document.getElementById('pubPager');
+  var page = 1;
+  perSel.parentNode.hidden = false;
   function match(c, k, v) {
     if (!v) return true;
     if (k === 'author') return c.dataset.authors.indexOf(' ' + v + ' ') > -1;
@@ -147,6 +165,8 @@
      /publications/?topic=risk-and-uncertainty&author=tsiboe-f&year=2026&type=ARPC+Report&q=sco */
   var params = new URLSearchParams(location.search);
   if (params.get('q')) find.value = params.get('q');
+  if ([].some.call(perSel.options, function (o) { return o.value === params.get('per'); })) perSel.value = params.get('per');
+  page = Math.max(1, parseInt(params.get('page'), 10) || 1);
   sels.forEach(function (sel) {
     var v = params.get(sel.dataset.k);
     if (v && [].some.call(sel.options, function (o) { return o.value === v; })) sel.value = v;
@@ -155,33 +175,73 @@
     var q = new URLSearchParams();
     sels.forEach(function (sel) { if (sel.value) q.set(sel.dataset.k, sel.value); });
     if (find.value.trim()) q.set('q', find.value.trim());
+    if (perSel.value !== '10') q.set('per', perSel.value);
+    if (page > 1) q.set('page', page);
     var s = q.toString();
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
   }
 
+  function button(label, to, current, aria) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.dataset.page = to;
+    if (aria) b.setAttribute('aria-label', aria);
+    if (current) b.setAttribute('aria-current', 'page');
+    return b;
+  }
+  function drawPager(pages) {
+    pager.innerHTML = '';
+    if (pages < 2) return;
+    var prev = button('\u2190 Previous', page - 1, false, 'Previous page'); prev.disabled = page === 1; pager.appendChild(prev);
+    var shown = [1, pages, page - 1, page, page + 1].filter(function (x) { return x >= 1 && x <= pages; });
+    var last = 0;
+    for (var i = 1; i <= pages; i++) {
+      if (shown.indexOf(i) < 0) continue;
+      if (i - last > 1) { var g = document.createElement('span'); g.className = 'gap'; g.textContent = '\u2026'; pager.appendChild(g); }
+      pager.appendChild(button(String(i), i, i === page, 'Page ' + i));
+      last = i;
+    }
+    var next = button('Next \u2192', page + 1, false, 'Next page'); next.disabled = page === pages; pager.appendChild(next);
+  }
+
   function apply() {
-    var s = find.value.trim().toLowerCase(), n = 0;
-    cards.forEach(function (c) {
-      var ok = sels.every(function (sel) { return match(c, sel.dataset.k, sel.value); }) &&
-               (!s || c.dataset.hay.indexOf(s) > -1);
-      c.hidden = !ok;
-      if (ok) n++;
+    var s = find.value.trim().toLowerCase();
+    var hits = cards.filter(function (c) {
+      return sels.every(function (sel) { return match(c, sel.dataset.k, sel.value); }) &&
+             (!s || c.dataset.hay.indexOf(s) > -1);
     });
+    var n = hits.length, per = parseInt(perSel.value, 10) || 10;
+    var pages = Math.max(1, Math.ceil(n / per));
+    if (page > pages) page = pages;
+    var from = (page - 1) * per, to = Math.min(n, from + per);
+    cards.forEach(function (c) { c.hidden = true; });
+    hits.slice(from, to).forEach(function (c) { c.hidden = false; });
     sels.forEach(function (sel) { sel.classList.toggle('on', !!sel.value); });
     reset.hidden = !(s || sels.some(function (sel) { return sel.value; }));
-    count.textContent = n + (n === 1 ? ' publication' : ' publications');
+    count.textContent = n === 0 ? '0 publications' :
+      (n <= per ? n + (n === 1 ? ' publication' : ' publications') :
+       'Showing ' + (from + 1) + '\u2013' + to + ' of ' + n + ' publications');
     none.hidden = n > 0;
+    drawPager(pages);
     remember();
   }
+  function refilter() { page = 1; apply(); }
 
   root.addEventListener('click', function (e) {
     if (e.target === reset) {
       find.value = ''; sels.forEach(function (sel) { sel.value = ''; });
-      return apply();
+      return refilter();
+    }
+    var b = e.target.closest && e.target.closest('#pubPager button');
+    if (b && !b.disabled) {
+      page = parseInt(b.dataset.page, 10) || 1;
+      apply();
+      var top = root.getBoundingClientRect().top + window.pageYOffset - 70;
+      if (window.pageYOffset > top) window.scrollTo(0, top);
     }
   });
-  find.addEventListener('input', apply);
-  if (location.search) apply();
-  sels.forEach(function (sel) { sel.addEventListener('change', apply); });
+  find.addEventListener('input', refilter);
+  sels.forEach(function (sel) { sel.addEventListener('change', refilter); });
+  perSel.addEventListener('change', refilter);
+  apply();
 })();
 </script>
