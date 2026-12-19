@@ -88,8 +88,12 @@ nav.pagination{display:none !important;}
 .pubreader .bar a:hover,.pubreader .bar button:hover{background:rgba(255,255,255,.12);border-color:#fff;}
 .pubreader .bar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9;}
 .pubreader iframe{flex:1;width:100%;border:0;background:#525659;}
-.pubreader .pages{flex:1;overflow:auto;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:12px;}
-.pubreader .pages canvas{display:block;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35);max-width:calc(100% - 24px);}
+.pubreader .pages{flex:1;min-height:0;overflow:auto;padding:14px 16px;}
+.pubreader .zoom{display:inline-flex;align-items:center;gap:4px;}
+.pubreader .zoom[hidden]{display:none;}
+.pubreader .zoom #zoomLabel{min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums;}
+.pubreader .bar .zoom button{padding:4px 9px;}
+.pubreader .pages canvas{display:block;margin:0 auto 12px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.35);}
 .pubreader .pages .msg{color:#fff;font-size:.9rem;margin:2rem 1rem;text-align:center;}
 .pubreader .pages .msg a{color:#FFC82E;}
 body.pubreading{overflow:hidden;}
@@ -148,6 +152,7 @@ body.pubreading{overflow:hidden;}
     <button type="button" id="readClose">← Back to the publication</button>
     <a id="readList" href="{{ '/publications/' | relative_url }}">Back to publications</a>
     <span class="t">{{ number }}: {{ p.title | escape }}</span>
+    <span class="zoom" id="readZoom" hidden><button type="button" data-z="out" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="page">Fit page</button><button type="button" data-z="width">Fit width</button></span>
     <a href="{{ p.urls.pdf }}" target="_blank" rel="noopener">Open the PDF on its own</a>
   </div>
   <iframe id="readFrame" title="{{ number }} (PDF)"></iframe>
@@ -166,42 +171,67 @@ body.pubreading{overflow:hidden;}
   var reader = document.getElementById('pubReader'), frame = document.getElementById('readFrame');
   var pdf = '{{ p.urls.pdf }}';
   var small = window.matchMedia && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-  /* Inside a frame (arpc-ndsu.com), browsers will not show their own PDF viewer, so the pages are drawn here. */
+  /* Inside a frame (arpc-ndsu.com), browsers will not show their own PDF viewer, so the pages are drawn here.
+     It opens with the first page whole; the bar's buttons zoom in and out, or fit the page or its width. */
   var inFrame = document.documentElement.classList.contains('in-frame'), drawn = false;
-  var pagesBox = document.getElementById('readPages');
+  var pagesBox = document.getElementById('readPages'), zoomBox = document.getElementById('readZoom');
   var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  var doc = null, aspect = 11 / 8.5, mode = 'page', factor = 1, watch = null, canvases = [];
+  function fitWidth() { return Math.max(200, pagesBox.clientWidth - 32); }
+  function fitPage() { return Math.max(200, Math.min(fitWidth(), (pagesBox.clientHeight - 28) / aspect)); }
+  function width() { return Math.round(mode === 'width' ? fitWidth() : fitPage() * factor); }
+  function paint(c) {
+    var w = width(), ratio = window.devicePixelRatio || 1;
+    doc.getPage(+c.dataset.n).then(function (pg) {
+      var v = pg.getViewport({ scale: w / pg.getViewport({ scale: 1 }).width * ratio });
+      c.width = v.width; c.height = v.height;
+      c.style.width = w + 'px'; c.style.height = Math.round(v.height / ratio) + 'px';
+      pg.render({ canvasContext: c.getContext('2d'), viewport: v });
+    });
+  }
+  function layout() {
+    if (!doc) return;
+    var w = width(), top = pagesBox.scrollTop / Math.max(1, pagesBox.scrollHeight);
+    if (watch) watch.disconnect();
+    watch = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { watch.unobserve(e.target); paint(e.target); } });
+    }, { root: pagesBox, rootMargin: '600px 0px' }) : null;
+    canvases.forEach(function (c) {
+      c.style.width = w + 'px'; c.style.height = Math.round(w * aspect) + 'px';
+      if (watch) watch.observe(c); else paint(c);
+    });
+    pagesBox.scrollTop = top * pagesBox.scrollHeight;
+    document.getElementById('zoomLabel').textContent = mode === 'width' ? 'Fit width' : Math.round(factor * 100) + '%';
+  }
+  function zoom(how) {
+    if (how === 'page') { mode = 'page'; factor = 1; }
+    else if (how === 'width') { mode = 'width'; factor = fitWidth() / fitPage(); }
+    else { if (mode === 'width') { factor = fitWidth() / fitPage(); mode = 'page'; }
+           factor = Math.min(4, Math.max(0.5, Math.round(factor * (how === 'in' ? 1.25 : 0.8) * 100) / 100)); }
+    layout();
+  }
+  zoomBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) zoom(b.dataset.z); });
+  var resizing; window.addEventListener('resize', function () { clearTimeout(resizing); resizing = setTimeout(function () { if (!reader.hidden) layout(); }, 200); });
   function draw() {
     if (drawn) return; drawn = true;
-    frame.hidden = true; pagesBox.hidden = false;
+    frame.hidden = true; pagesBox.hidden = false; zoomBox.hidden = false;
     pagesBox.innerHTML = '<p class="msg">Loading the PDF\u2026</p>';
     import(PDFJS + 'pdf.min.mjs').then(function (lib) {
       lib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
       return lib.getDocument({ url: pdf }).promise;
-    }).then(function (doc) {
+    }).then(function (d) {
+      doc = d; return doc.getPage(1);
+    }).then(function (first) {
+      var v = first.getViewport({ scale: 1 }); aspect = v.height / v.width;
       pagesBox.innerHTML = '';
-      var width = Math.min(pagesBox.clientWidth - 24, 1000), ratio = window.devicePixelRatio || 1;
-      var watch = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { watch.unobserve(e.target); paint(e.target); } });
-      }, { root: pagesBox, rootMargin: '800px 0px' }) : null;
-      function paint(c) {
-        doc.getPage(+c.dataset.n).then(function (pg) {
-          var v = pg.getViewport({ scale: width / pg.getViewport({ scale: 1 }).width * ratio });
-          c.width = v.width; c.height = v.height;
-          pg.render({ canvasContext: c.getContext('2d'), viewport: v });
-        });
-      }
       for (var n = 1; n <= doc.numPages; n++) {
         var c = document.createElement('canvas');
-        c.dataset.n = n; c.style.width = width + 'px'; c.style.height = Math.round(width * 11 / 8.5) + 'px';
-        c.setAttribute('aria-label', 'Page ' + n + ' of ' + doc.numPages);
-        pagesBox.appendChild(c);
-        if (watch) watch.observe(c); else paint(c);
+        c.dataset.n = n; c.setAttribute('aria-label', 'Page ' + n + ' of ' + doc.numPages);
+        pagesBox.appendChild(c); canvases.push(c);
       }
-      [].forEach.call(pagesBox.querySelectorAll('canvas'), function (c) {
-        var o = new MutationObserver(function () { if (c.width) { c.style.height = ''; o.disconnect(); } });
-        o.observe(c, { attributes: true, attributeFilter: ['width'] });
-      });
+      layout(); pagesBox.scrollTop = 0;
     }).catch(function () {
+      zoomBox.hidden = true;
       pagesBox.innerHTML = '<p class="msg">The PDF could not be shown here. <a href="' + pdf + '" target="_blank" rel="noopener">Open the PDF on its own</a>.</p>';
     });
   }
