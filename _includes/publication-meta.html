@@ -66,6 +66,17 @@
   "image": {{ thumb | jsonify }},
   {%- endif %}
   "isAccessibleForFree": true,
+  {%- assign dsets = "" | split: "" -%}{%- for e in p.exhibits -%}{%- assign key = e.id -%}{%- if p.urls[key] -%}{%- assign dsets = dsets | push: e -%}{%- endif -%}{%- endfor -%}
+  {%- if dsets.size > 0 %}
+  "hasPart": [
+    {%- for e in dsets %}{% assign key = e.id %}{% capture what %}{% if e.type == "table" %}Table{% else %}Figure{% endif %} {{ e.id | split: "-" | last | plus: 0 }}{% endcapture %}
+    {"@type": "Dataset", "name": {{ what | append: ": " | append: e.caption | jsonify }},
+     "description": {{ "The data behind " | append: what | append: " (" | append: e.caption | append: ") in " | append: number | append: ", " | append: p.title | append: "." | jsonify }},
+     "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Agricultural Risk Policy Center, North Dakota State University"},
+     "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": {{ p.urls[key] | jsonify }}}{% if p.urls.data %}, {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": {{ p.urls.data | jsonify }}}{% endif %}]}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  {%- endif %}
   "encoding": [
     {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": {{ p.urls.pdf | jsonify }}}
     {%- if p.urls.md %},

@@ -9,14 +9,15 @@ sitemap: false
 {%- endcomment -%}
 # Agricultural Risk Policy Center (ARPC), North Dakota State University
 
-> {{ site.description }}. ARPC publishes briefs, reports, white papers and working papers on crop insurance, farm programs and agricultural risk policy. Every publication below has a plain-text (Markdown) edition, a PDF and a page with its abstract and citation.
+> {{ site.description }}. ARPC publishes briefs, reports, white papers and working papers on crop insurance, farm programs and agricultural risk policy. Every publication below has a plain-text (Markdown) edition, a PDF and a page with its abstract and citation; where it has them, the data behind its tables and figures is listed under it, one CSV each, and as one ZIP.
 
 Publications may be used for search and for AI answers that cite them; not for training AI models.
 Cite as shown on each publication's page. The full catalog, with abstracts and every file's address, is at https://library.arpc-ndsu.workers.dev/catalog.json
 
 ## Publications
 {% for p in site.data.library %}{% assign number = p.series | append: " " | append: p.volume | append: "–" | append: p.issue %}
-- [{{ p.title }}]({{ p.urls.md | default: p.urls.pdf }}): {{ number }}, {{ p.date | date: "%B %-d, %Y" }}, by {% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}. Page: {{ '/publications/' | append: p.slug | append: '/' | absolute_url }}; PDF: {{ p.urls.pdf }}{% if p.urls.html %}; interactive edition: {{ p.urls.html }}{% endif %}{% if p.doi %}; DOI: https://doi.org/{{ p.doi }}{% endif %}{% endfor %}
+- [{{ p.title }}]({{ p.urls.md | default: p.urls.pdf }}): {{ number }}, {{ p.date | date: "%B %-d, %Y" }}, by {% for a in p.authors %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ a.given }} {{ a.family }}{% endfor %}. Page: {{ '/publications/' | append: p.slug | append: '/' | absolute_url }}; PDF: {{ p.urls.pdf }}{% if p.urls.html %}; interactive edition: {{ p.urls.html }}{% endif %}{% if p.doi %}; DOI: https://doi.org/{{ p.doi }}{% endif %}{% if p.urls.data %}; all exhibit data (ZIP): {{ p.urls.data }}{% endif %}{% for e in p.exhibits %}{% assign key = e.id %}{% if p.urls[key] %}
+  - {% if e.type == "table" %}Table{% else %}Figure{% endif %} {{ e.id | split: "-" | last | plus: 0 }} data (CSV): {{ p.urls[key] }} ({{ e.caption }}){% endif %}{% endfor %}{% endfor %}
 
 ## More
 

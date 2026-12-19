@@ -112,7 +112,7 @@
       <div class="pubthumb">{% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" decoding="async">{% else %}<span class="ph" aria-hidden="true">{% for w in initials %}{{ w | slice: 0 }}{% endfor %}</span>{% endif %}</div>
       <div class="pubbody">
         <div class="pubmeta">{{ number }} · {{ p.date | date: "%B %-d, %Y" }}</div>
-        <h2><a href="{{ '/publications/' | append: p.slug | append: '/' | relative_url }}" target="_blank" rel="noopener">{{ p.title }}</a></h2>
+        <h2><a href="{{ '/publications/' | append: p.slug | append: '/' | relative_url }}">{{ p.title }}</a></h2>
         <div class="pubby" title="{{ byline | strip | escape }}">{{ byline | strip | escape }}</div>
       </div>
     </article>
@@ -243,5 +243,20 @@
   sels.forEach(function (sel) { sel.addEventListener('change', refilter); });
   perSel.addEventListener('change', refilter);
   apply();
+
+  /* A publication opens in this tab. Remember where the reader was in the list (filters, page and
+     scroll), so its page's "Back to publications" returns here, even after a related publication. */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.pubcard a');
+    if (!a) return;
+    try { sessionStorage.setItem('arpcPubList', JSON.stringify({ url: location.pathname + location.search, y: window.pageYOffset })); } catch (x) {}
+  });
+  try {
+    var back = JSON.parse(sessionStorage.getItem('arpcPubList') || 'null');
+    if (back && back.url === location.pathname + location.search && back.y) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, back.y);
+    }
+  } catch (x) {}
 })();
 </script>

@@ -21,4 +21,16 @@
 
 {% if page.collection == "publications" and page.slug %}{% include publication-meta.html %}{% endif %}
 
+{% if page.collection == "publications" or page.url == "/publications/" %}
+<!-- Inside a frame (the library on arpc-ndsu.com), show the library alone: no site header, menu or footer -->
+<script>
+(function () { var f = true; try { f = window.self !== window.top; } catch (e) {} if (f) document.documentElement.classList.add('in-frame'); })();
+</script>
+<style>
+html.in-frame body{padding-top:0 !important;padding-bottom:0 !important;}
+html.in-frame .masthead,html.in-frame .page__footer,html.in-frame .breadcrumbs,html.in-frame .sidebar,html.in-frame .archive>.page__title{display:none !important;}
+html.in-frame #main{margin-top:0 !important;padding-top:12px !important;}
+</style>
+{% endif %}
+
 <!-- end custom head snippets -->
