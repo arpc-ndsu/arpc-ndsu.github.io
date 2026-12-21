@@ -5071,8 +5071,8 @@
       "pdf": "2026/arpc-brief-2026-14/arpc-brief-2026-14.pdf",
       "cover": "2026/arpc-brief-2026-14/arpc-brief-2026-14-cover.jpg",
       "md": "2026/arpc-brief-2026-14/arpc-brief-2026-14.md",
-      "fig-02": "2026/arpc-brief-2026-14/arpc-brief-2026-14-fig-02.csv",
-      "data": "2026/arpc-brief-2026-14/arpc-brief-2026-14-data.zip"
+      "data": "2026/arpc-brief-2026-14/arpc-brief-2026-14-data.zip",
+      "fig-02": "2026/arpc-brief-2026-14/arpc-brief-2026-14-fig-02.csv"
     },
     "exhibits": [
       {
@@ -5095,15 +5095,15 @@
       "pdf": 8023693,
       "cover": 30115,
       "md": 8102,
-      "fig-02": 3965,
-      "data": 1296
+      "data": 1296,
+      "fig-02": 3965
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14-cover.jpg",
       "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14.md",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14-fig-02.csv",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14-data.zip"
+      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14-data.zip",
+      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-14/arpc-brief-2026-14-fig-02.csv"
     }
   },
   {
@@ -5218,33 +5218,26 @@
     "files": {
       "pdf": "2026/arpc-brief-2026-12/arpc-brief-2026-12.pdf",
       "cover": "2026/arpc-brief-2026-12/arpc-brief-2026-12-cover.jpg",
-      "md": "2026/arpc-brief-2026-12/arpc-brief-2026-12.md",
-      "data": "2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip",
-      "fig-01": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-01.csv",
-      "fig-02": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-02.csv",
-      "fig-03": "2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv"
+      "md": "2026/arpc-brief-2026-12/arpc-brief-2026-12.md"
     },
     "exhibits": [
       {
         "id": "fig-01",
         "type": "figure",
-        "caption": "National adoption rates for the Enhanced Coverage Option (ECO) and Supplemental Coverage Option (SCO), 2022–2026 Projected",
-        "data": "arpc-brief-2026-12-fig-01.csv",
-        "method": "data file named after the image"
+        "caption": "National Adoption Rates for the Enhanced Coverage Option (ECO) and Supplemental Coverage",
+        "method": "missing"
       },
       {
         "id": "fig-02",
         "type": "figure",
-        "caption": "Projected Change in Supplemental Coverage Option (SCO) and Enhanced Coverage Option (ECO) Adoption by State, 2025–2026 Projected",
-        "data": "arpc-brief-2026-12-fig-02.csv",
-        "method": "data file named after the image"
+        "caption": "Projected Change in Supplemental Coverage Option (SCO) and Enhanced Coverage Option (ECO)",
+        "method": "missing"
       },
       {
         "id": "fig-03",
         "type": "figure",
-        "caption": "Projected Change in Supplemental Coverage Option (SCO) and Enhanced Coverage Option (ECO) Adoption by Commodity",
-        "data": "arpc-brief-2026-12-fig-03.csv",
-        "method": "data file named after the image"
+        "caption": "Projected Change in Supplemental Coverage Option (SCO) and Enhanced Coverage Option (ECO)",
+        "method": "missing"
       }
     ],
     "source_folder": "2026-05-13 ARPC Brief 2026-12 (FT HZ)",
@@ -5252,20 +5245,12 @@
     "bytes": {
       "pdf": 6292583,
       "cover": 33145,
-      "md": 13545,
-      "data": 83378,
-      "fig-01": 576,
-      "fig-02": 421675,
-      "fig-03": 2787
+      "md": 17573
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12.pdf",
       "cover": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-cover.jpg",
-      "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12.md",
-      "data": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-data.zip",
-      "fig-01": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-01.csv",
-      "fig-02": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-02.csv",
-      "fig-03": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12-fig-03.csv"
+      "md": "https://library.arpc-ndsu.workers.dev/2026/arpc-brief-2026-12/arpc-brief-2026-12.md"
     }
   },
   {
@@ -6534,7 +6519,7 @@
         "method": "missing"
       }
     ],
-    "source_folder": "2026-03-26 ARPC Brief 2026-09 (MW FO)",
+    "source_folder": "2026-03-25 ARPC Brief 2026-09 (MW FO)",
     "path": "2026/arpc-brief-2026-09",
     "bytes": {
       "pdf": 3312646,
@@ -7961,12 +7946,6 @@
         "type": "figure",
         "caption": "Subsidies Applied to Kansas LRP-Feeder Cattle Policies by Endorsement Size, 2022–2025.",
         "method": "missing"
-      },
-      {
-        "id": "fig-08",
-        "type": "figure",
-        "caption": "Kansas county map of total net head insured under LRP, 2025.",
-        "method": "missing"
       }
     ],
     "source_folder": "2026-02-04 ARPC White Paper 2026-04 (BC JI YZ)",
@@ -7974,7 +7953,7 @@
     "bytes": {
       "pdf": 411324,
       "cover": 20471,
-      "md": 18413
+      "md": 25572
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2026/arpc-white-paper-2026-04/arpc-white-paper-2026-04.pdf",
@@ -13435,7 +13414,7 @@
         "id": "fig-01",
         "type": "figure",
         "caption": "2024 U.S. Agricultural Exporting Vessels Classified Under USTR Section 301 Annexes 1 and 2",
-        "method": "missing"
+        "method": "no data (diagram)"
       }
     ],
     "source_folder": "2025-06-22 ARPC Brief 2025-02 (JK MG SA SS)",
@@ -13443,7 +13422,7 @@
     "bytes": {
       "pdf": 8228605,
       "cover": 31675,
-      "md": 7916
+      "md": 7911
     },
     "urls": {
       "pdf": "https://library.arpc-ndsu.workers.dev/2025/arpc-brief-2025-02/arpc-brief-2025-02.pdf",
