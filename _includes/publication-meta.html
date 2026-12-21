@@ -1,7 +1,7 @@
 {% comment %}
   Head tags for one publication's page (_publications/<slug>.md), from its entry in
   _data/library.json: Google Scholar's citation_* tags, links to the PDF and the plain-text
-  edition, and schema.org data for search engines and AI tools. Included by _includes/head/custom.html.
+  edition, and schema.org data for search engines and other tools. Included by _includes/head/custom.html.
 {% endcomment %}
 {%- assign p = site.data.library | where: "slug", page.slug | first -%}
 {%- if p -%}

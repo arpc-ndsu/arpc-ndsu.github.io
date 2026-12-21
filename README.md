@@ -28,7 +28,7 @@ usually edited. Everything the site actually says comes from:
 | `_data/navigation.yml` | the top navigation |
 | `_data/library.json` | every publication: the ARPC library's catalog (generated; do not edit) |
 | `_publications/<slug>.md` | one page per publication, front matter only (generated; do not edit) |
-| `robots.txt`, `llms.txt` | what crawlers may do, and a plain list of the site for AI tools |
+| `robots.txt`, `llms.txt` | what crawlers may do, and a plain list of the site in the llms.txt format |
 | `_data/software.yml` | the Software and Tools page |
 | `_data/datasets.yml` | the Data page |
 | `index.md` | the home page |
@@ -71,14 +71,14 @@ never here. The list itself is `_includes/publication-list.html`: every
 entry is written into the page, and the search box and filters only hide rows, so search engines
 and readers without JavaScript see every publication.
 
-## Search engines and AI tools
+## Search engines and other tools
 
-- `robots.txt` allows search and AI answers that cite the site, not AI training
+- `robots.txt` allows search, and answers that cite the site, but not training
   (`Content-Signal: search=yes, ai-input=yes, ai-train=no`; the crawlers that collect only for
   training are refused). The library's own `robots.txt` (in arpc-publisher's Worker) says the same:
   change both together.
-- `llms.txt` lists every publication with its plain-text edition, PDF and page, for AI tools; it
-  is built from `_data/library.json`, so it needs no upkeep.
+- `llms.txt` lists every publication with its plain-text edition, PDF and page, in the llms.txt
+  format (https://llmstxt.org); it is built from `_data/library.json`, so it needs no upkeep.
 - `sitemap.xml` (made by `jekyll-sitemap`) includes every publication's page.
 
 ## Interactive editions

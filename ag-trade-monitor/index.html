@@ -6611,12 +6611,8 @@ async function copyText(t){
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
   const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
 }
-/* a file for the viewer: the browser's own download on the site; inside the claude.ai viewer, its save prompt */
+/* a file for the viewer: the browser's own download */
 async function download(name, blob){
-  if (window.claude && typeof claude.use === "function"){
-    const d = await claude.use("downloads");
-    if (d){ await d.save({filename:name, data:blob}); return; }
-  }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }

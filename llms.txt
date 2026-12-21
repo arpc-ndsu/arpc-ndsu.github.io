@@ -4,7 +4,7 @@ permalink: /llms.txt
 sitemap: false
 ---
 {%- comment -%}
-  A plain list of the site for AI tools (https://llmstxt.org), built from _data/library.json on
+  A plain list of the site in the llms.txt format (https://llmstxt.org), built from _data/library.json on
   every site build. Each publication links its plain-text edition first.
 {%- endcomment -%}
 # Agricultural Risk Policy Center (ARPC), North Dakota State University
