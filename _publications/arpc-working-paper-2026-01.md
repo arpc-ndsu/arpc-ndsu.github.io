@@ -1,6 +1,6 @@
 ---
 slug: arpc-working-paper-2026-01
-title: "Real Subsidy, Imagined Harvest: Timing, Frictions, and the Myth of Livestock Risk Protection Arbitrage"
-description: "This paper examines whether premium subsidies in the USDA’s Livestock Risk Protection (LRP) program create opportunities for “subsidy harvesting,” whereby producers pair subsidized insurance coverage with offsetting exchange-traded put options to capture risk-free gains. Combining county-level LRP…"
-date: 2026-01-08
+title: "Timing, Trading Frictions, and the Limits of Subsidy Capture in Livestock Risk Protection"
+description: "Publicly subsidized insurance programs can create incentives for subsidy capture when insured products closely resemble privately traded financial instruments. Livestock Risk Protection (LRP) is one such case because it provides price insurance through a contract that closely resembles an…"
+date: 2026-02-15
 ---
