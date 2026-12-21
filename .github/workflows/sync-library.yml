@@ -1,20 +1,19 @@
 # Keeps the publications page in step with the ARPC library.
 #
-# Every night, and on demand (Actions > "Sync the publications list" > Run workflow), this copies
+# Every day, and on demand (Actions > "Sync the publications list" > Run workflow), this copies
 # the library's catalog from the library Worker into _data/library.json, which the publications
 # list (_includes/publication-list.html) renders, and gives every publication its page file,
 # _publications/<slug>.md (front matter only; _layouts/publication.html draws the page from the
 # catalog). A page file whose publication left the library is removed. If nothing changed, it does
 # nothing; otherwise it commits and asks GitHub Pages to rebuild the site.
 #
-# arpc-publisher's 903_link_io_site.R writes the same files, byte for byte, so the two never fight:
-# whichever runs first, the other finds nothing to change.
+# arpc-publisher starts it after it publishes (update_site(): its 904 step and its cloud run).
 
 name: Sync the publications list
 
 on:
   schedule:
-    - cron: "17 7 * * *"          # every day at 07:17 UTC (01:17 Central)
+    - cron: "17 12 * * *"         # every day at 12:17 UTC (06:17 Central), an hour after the library's cloud run
   workflow_dispatch:
 
 permissions:
@@ -45,7 +44,7 @@ jobs:
           cp "$RUNNER_TEMP/library.json" _data/library.json
           # One page file per publication. Keep in step with io_site_page() in arpc-publisher.
           jq -r '.[].slug' _data/library.json > "$RUNNER_TEMP/slugs"
-          for f in _publications/arpc-*.md; do
+          for f in _publications/*.md; do
             [ -e "$f" ] || continue
             grep -qxF "$(basename "$f" .md)" "$RUNNER_TEMP/slugs" || git rm -q "$f"
           done

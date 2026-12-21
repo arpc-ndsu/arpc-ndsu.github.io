@@ -3,7 +3,7 @@
 The open-research home of the [Agricultural Risk Policy Center](https://www.arpc-ndsu.com/)
 at North Dakota State University: publications, software and data.
 
-Live at **https://research.arpc-ndsu.com/** (formerly arpc-ndsu.github.io, which now redirects there)
+Live at **https://research.arpc-ndsu.com/** (arpc-ndsu.github.io redirects there)
 
 ## Why this repository is named what it is
 
@@ -59,18 +59,15 @@ description and date; `_layouts/publication.html` draws the rest from `_data/lib
 the publication's **official (canonical) address**: the library sends its PDF, plain text and
 interactive edition back to it. Each card's title on the publications list links to it.
 
-`_data/library.json` and `_publications/` are generated, never edited by hand. Two things write
-them, byte for byte the same:
+`_data/library.json` and `_publications/` are generated, never edited by hand. They are written by
+**`.github/workflows/sync-library.yml`**, which copies the library's `catalog.json` here, writes
+the page files (removing those of publications that left the library), commits if anything
+changed, and asks Pages to rebuild. It runs every day at 12:17 UTC, an hour after arpc-publisher's
+cloud run; whenever arpc-publisher publishes (its `update_site()`: the `904` step of its local and
+full runs, and its cloud run); and on demand (Actions > "Sync the publications list" > Run workflow).
 
-- **arpc-publisher**'s `data-raw/scripts/903_link_io_site.R`, after it publishes the library
-  (`902`): then commit and push this site;
-- **`.github/workflows/sync-library.yml`**, every night at 07:17 UTC and on demand (Actions >
-  "Sync the publications list" > Run workflow), which copies the library's `catalog.json` here,
-  writes the page files (removing those of publications that left the library), commits if
-  anything changed, and asks Pages to rebuild.
-
-So to add or correct a publication, work in arpc-publisher (its release folder, then `005` and
-the scripts after it), never here. The list itself is `_includes/publication-list.html`: every
+So to add or correct a publication, work in arpc-publisher (its release folder, then its local run),
+never here. The list itself is `_includes/publication-list.html`: every
 entry is written into the page, and the search box and filters only hide rows, so search engines
 and readers without JavaScript see every publication.
 

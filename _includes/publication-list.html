@@ -7,7 +7,7 @@
   read, PDF, plain-text and DOI links. The search also looks in abstracts and keywords.
 
   The list comes from _data/library.json: the ARPC library's catalog, newest first, written by
-  arpc-publisher (903_link_io_site.R) and refreshed every night by .github/workflows/sync-library.yml
+  .github/workflows/sync-library.yml (daily, and when arpc-publisher publishes)
   from https://library.arpc-ndsu.workers.dev/catalog.json. Every link -- the PDF, the cover, the
   interactive edition -- points at the library; this site keeps no copies. Edit a publication in
   arpc-publisher (its entry.yml), not here.
@@ -80,7 +80,7 @@
       </select>
       <select class="pubsel" id="pubType" data-k="type" aria-label="Type">
         <option value="">All types</option>
-        {% assign types = "ARPC Brief|ARPC Report|ARPC White Paper|ARPC Working Paper" | split: "|" %}{% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+        {% assign types = pubs | map: "series" | uniq | sort %}{% for t in types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
       </select>
       <select class="pubsel" id="pubYear" data-k="year" aria-label="Year">
         <option value="">All years</option>

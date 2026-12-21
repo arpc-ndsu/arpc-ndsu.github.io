@@ -4,8 +4,8 @@ layout: single
 {% comment %}
   One publication's page, at /publications/<slug>/. The page itself (_publications/<slug>.md) holds
   only the slug, title, description and date; everything shown here comes from the publication's
-  entry in _data/library.json. Those page files are written by arpc-publisher (903_link_io_site.R)
-  and by the nightly sync (.github/workflows/sync-library.yml). Its head tags are in
+  entry in _data/library.json. Those page files are written by the sync
+  (.github/workflows/sync-library.yml). Its head tags are in
   _includes/publication-meta.html.
 {% endcomment %}
 {%- assign p = site.data.library | where: "slug", page.slug | first -%}
