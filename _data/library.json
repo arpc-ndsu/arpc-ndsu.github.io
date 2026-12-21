@@ -1,5 +1,74 @@
 [
   {
+    "slug": "ndsu-agricultural-trade-monitor-2026-12",
+    "series": "NDSU Agricultural Trade Monitor",
+    "volume": 2026,
+    "issue": "12",
+    "date": "2026-12-21",
+    "title": "Excess-Capacity Section 301 Tariffs: What the Proposed Duties Mean for U.S. Food and Farm Input Imports",
+    "authors": [
+      {
+        "family": "Kim",
+        "given": "Jiyeon"
+      },
+      {
+        "family": "Arita",
+        "given": "Shawn"
+      },
+      {
+        "family": "Steinbach",
+        "given": "Sandro"
+      }
+    ],
+    "author_initials": [
+      "JK",
+      "SA",
+      "SS"
+    ],
+    "abstract": "The December 2026 NDSU Agricultural Trade Monitor assesses the implications of proposed excess-capacity Section 301 tariffs for U.S. agricultural and food imports and farm inputs. Using 2024 U.S. import weights and the proposed and alternative rates for 14 economies, the report estimates that average tariffs would rise from 7.2 percent to 8.5–10.8 percent for agricultural and food products excluding sugar and from 7.9 percent to 9.1–11.1 percent for agricultural inputs. The analysis accounts for existing tariff layers and exemptions that shape the estimated increases across economies and products. China would face the largest increases, with average tariffs rising from 15.5 percent to at least 23.3 percent for agricultural and food imports and from 16.0 percent to at least 26.4 percent for agricultural inputs. The report identifies rice, wine, essential oils, and agricultural chemicals, particularly herbicides, as among the most exposed products. It also finds that coffee, cocoa, bananas, beef, fertilizers, and tractors would see little or no change. The report concludes by discussing uncertainty over final rates and exemptions, including the January 2027 public comment and hearing process and ongoing trade negotiations.",
+    "keywords": [
+      "Section 301 Tariffs",
+      "Excess Capacity",
+      "Agricultural Imports",
+      "U.S.-China Trade",
+      "Tariff Exemptions",
+      "Agricultural Inputs",
+      "Trade Policy",
+      "Agricultural Trade"
+    ],
+    "jel": [
+      "F13",
+      "Q17",
+      "Q18"
+    ],
+    "subjects": [
+      "Agribusiness",
+      "Agricultural and Food Policy",
+      "International Relations/Trade",
+      "Risk and Uncertainty"
+    ],
+    "language": "English",
+    "pages": [1, 12],
+    "doi": "10.22004/ag.econ.419097",
+    "files": {
+      "pdf": "2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12.pdf",
+      "cover": "2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12-cover.jpg",
+      "md": "2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12.md"
+    },
+    "source_folder": "2026-12-21 NDSU Agricultural Trade Monitor 2026-12 (JK SA SS)",
+    "path": "2026/ndsu-agricultural-trade-monitor-2026-12",
+    "bytes": {
+      "pdf": 2375249,
+      "cover": 19244,
+      "md": 22981
+    },
+    "urls": {
+      "pdf": "https://library.arpc-ndsu.workers.dev/2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12.pdf",
+      "cover": "https://library.arpc-ndsu.workers.dev/2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12-cover.jpg",
+      "md": "https://library.arpc-ndsu.workers.dev/2026/ndsu-agricultural-trade-monitor-2026-12/ndsu-agricultural-trade-monitor-2026-12.md"
+    }
+  },
+  {
     "slug": "ndsu-agricultural-trade-monitor-2026-11",
     "series": "NDSU Agricultural Trade Monitor",
     "volume": 2026,
